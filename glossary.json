@@ -589,19 +589,19 @@
       "es": "Destinado",
       "kind": "Attribute",
       "gender": "masculine",
-      "note": "Atributo innato de Sunny"
+      "note": "Atributo innato de Sunny."
     },
     "Mark of Divinity": {
       "es": "Marca de Divinidad",
       "kind": "Attribute",
       "gender": "masculine",
-      "note": "Atributo del Aspecto Temple Slave"
+      "note": "Atributo del Aspecto Temple Slave."
     },
     "Child of Shadows": {
       "es": "Hijo de las Sombras",
       "kind": "Attribute",
       "gender": "masculine",
-      "note": "Atributo del Aspecto Temple Slave"
+      "note": "Atributo del Aspecto Temple Slave."
     },
     "Mountain King's Larva": {
       "es": "Larva del Rey de la Montaña",
@@ -626,6 +626,18 @@
       "kind": "item",
       "gender": "femenino",
       "note": ""
+    },
+    "Spark of Divinity": {
+      "es": "Chispa de Divinidad",
+      "kind": "Attribute",
+      "gender": "masculine",
+      "note": "Atributo mencionado por Sunny; distinto de 'Mark of Divinity'."
+    },
+    "Puppeteer's Shroud": {
+      "es": "Sudario del Titiritero",
+      "kind": "Memory",
+      "gender": "masculine",
+      "note": "Armadura de Sunny. NUNCA traducir como 'Sombra', 'Fragmento' ni 'Manto' del Titiritero."
     }
   },
   "locations_and_factions": {
