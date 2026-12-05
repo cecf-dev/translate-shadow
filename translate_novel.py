@@ -35,6 +35,18 @@ class GeminiFinishError(RuntimeError):
         super().__init__(message)
         self.finish_reason = finish_reason
 
+
+class BlockValidationError(RuntimeError):
+    """Raised when Gemini returns an invalid set of translated blocks."""
+
+
+class BlockCountError(BlockValidationError):
+    """Raised when Gemini returns the wrong number of translated blocks."""
+
+
+class EmptyBlockError(BlockValidationError):
+    """Raised when one or more translated blocks are empty."""
+
 RESPONSE_SCHEMA: dict[str, Any] = {
     "type": "OBJECT",
     "properties": {
@@ -273,10 +285,12 @@ def call_gemini_translate(
                     f"\n\nRECORDATORIO CRÍTICO: El intento anterior devolvió {len(blocks)} bloques, "
                     f"pero DEBEN ser exactamente {expected_count} elementos en `translated_blocks`."
                 )
-                raise ValueError(f"Conteo inválido: esperados {expected_count}, recibidos {len(blocks)}.")
+                raise BlockCountError(
+                    f"Conteo inválido: esperados {expected_count}, recibidos {len(blocks)}."
+                )
 
             if any(not str(b).strip() for b in blocks):
-                raise ValueError("Uno o más bloques traducidos llegaron vacíos.")
+                raise EmptyBlockError("Uno o más bloques traducidos llegaron vacíos.")
 
             if source_texts is not None:
                 missing_q = _find_missing_quote_indices(source_texts, [str(b) for b in blocks])
@@ -309,6 +323,8 @@ def call_gemini_translate(
                         sleep_s = max(sleep_s, float(ra))
                 time.sleep(min(sleep_s, 60.0))
 
+    if isinstance(last_err, BlockValidationError):
+        raise last_err
     raise RuntimeError(f"Error traduciendo con Gemini tras {retries} intentos: {last_err}")
 
 
@@ -419,6 +435,11 @@ def _translate_in_chunks(
                 continue
             else:
                 raise
+        except BlockValidationError:
+            if current_size > 1:
+                current_size = max(1, current_size // 2)
+                continue
+            raise
 
         if start_idx == 0 and res.get("translated_title"):
             translated_title = res["translated_title"]
@@ -498,6 +519,18 @@ def translate_chapter(
         if exc.finish_reason not in {"RECITATION", "MAX_TOKENS"}:
             raise
         print(f"    [AVISO] Cap. {source.number}: {exc.finish_reason}; dividiendo en bloques de 25 párrafos...")
+        result = _translate_in_chunks(
+            source_title=source.title,
+            block_items=[(source.blocks[idx][0], source.blocks[idx][1]) for idx in translatable_indices],
+            glossary_section=glossary_section,
+            context_section=context_section,
+            session=session,
+            api_key=api_key,
+            model=model,
+            chunk_size=25,
+        )
+    except BlockValidationError as exc:
+        print(f"    [AVISO] Cap. {source.number}: {exc}; dividiendo en bloques de 25 párrafos...")
         result = _translate_in_chunks(
             source_title=source.title,
             block_items=[(source.blocks[idx][0], source.blocks[idx][1]) for idx in translatable_indices],
