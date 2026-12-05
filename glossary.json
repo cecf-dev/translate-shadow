@@ -131,6 +131,11 @@
       "always_include": true,
       "note": "SIEMPRE traducir como 'Defecto'. NUNCA usar 'Falla' o 'Imperfección'."
     },
+    "Enthralled": {
+      "es": "Cautivo",
+      "always_include": false,
+      "note": "Atributo/estado. Traducir SIEMPRE como 'Cautivo'; nunca dejar 'Enthralled' en inglés."
+    },
     "True Name": {
       "es": "Nombre Verdadero",
       "always_include": true
@@ -502,6 +507,18 @@
       "gender": "masculino",
       "keep_name": false,
       "note": "También Fiend -> Demonio / Demondillo según contexto, o mantener Fiend consistente."
+    },
+    "Lord": {
+      "es": "Lord",
+      "gender": "masculino",
+      "keep_name": false,
+      "note": ""
+    },
+    "Lady": {
+      "es": "Lady",
+      "gender": "masculino",
+      "keep_name": false,
+      "note": ""
     }
   },
   "discovered_entities": {
