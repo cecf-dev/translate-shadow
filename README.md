@@ -81,7 +81,15 @@ Opciones útiles:
 ```powershell
 python build_site.py --output docs   # para GitHub Pages (rama principal /docs)
 python build_site.py --cover ruta/a/portada.webp
+python build_site.py --full          # regenera todo desde cero (borra la salida)
+python build_site.py --prune         # elimina capítulos que ya no están en las cachés
 ```
+
+El build es **incremental por defecto**: solo escribe los JSON de capítulos nuevos o
+modificados y no reescribe `data/index.json` si su contenido no cambió (ignora el
+timestamp `generated`). Así, ejecutar el build sin cambios deja `site/` intacto y no
+genera diffs en git ni re-subidas innecesarias a Netlify. Usa `--full` para forzar una
+regeneración completa y `--prune` para limpiar capítulos obsoletos.
 
 ### Publicar gratis
 - **Netlify (más simple):** arrastra la carpeta `site/` a https://app.netlify.com/drop y obtienes una URL pública.

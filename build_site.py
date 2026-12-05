@@ -196,24 +196,116 @@ def _default_cover() -> Path | None:
     return None
 
 
-def _write_chapter_files(
-    output_dir: Path, en: dict[int, dict[str, Any]], es: dict[int, dict[str, Any]]
-) -> None:
+def _eol_normalized(data: bytes) -> bytes:
+    return data.replace(b"\r\n", b"\n")
+
+
+def _sync_tree(src_dir: Path, dest_dir: Path) -> int:
+    """Copies template files only when they differ (EOL-insensitive). Returns count copied."""
+    copied = 0
+    for src in sorted(src_dir.rglob("*")):
+        if not src.is_file():
+            continue
+        dest = dest_dir / src.relative_to(src_dir)
+        if dest.exists() and _eol_normalized(src.read_bytes()) == _eol_normalized(dest.read_bytes()):
+            continue
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dest)
+        copied += 1
+    return copied
+
+
+def _chapter_payload(number: int, chapter: dict[str, Any]) -> dict[str, Any]:
+    """Builds the per-chapter JSON payload written to the site."""
+    payload: dict[str, Any] = {
+        "number": number,
+        "title": chapter["title"],
+        "blocks": chapter["blocks"],
+    }
+    if chapter.get("chapter_summary"):
+        payload["chapter_summary"] = chapter["chapter_summary"]
+    return payload
+
+
+def _sync_chapter_files(
+    output_dir: Path,
+    en: dict[int, dict[str, Any]],
+    es: dict[int, dict[str, Any]],
+    full: bool = False,
+) -> tuple[int, int]:
+    """Writes only new/changed chapter files, comparing content. Returns (written, skipped)."""
+    written = 0
+    skipped = 0
     for lang, data in (("en", en), ("es", es)):
         lang_dir = output_dir / "data" / "ch" / lang
         lang_dir.mkdir(parents=True, exist_ok=True)
         for number, chapter in data.items():
-            payload: dict[str, Any] = {
-                "number": number,
-                "title": chapter["title"],
-                "blocks": chapter["blocks"],
-            }
-            if chapter.get("chapter_summary"):
-                payload["chapter_summary"] = chapter["chapter_summary"]
-            (lang_dir / f"{number:04d}.json").write_text(
-                json.dumps(payload, ensure_ascii=False, separators=(",", ":")),
-                encoding="utf-8",
+            dest = lang_dir / f"{number:04d}.json"
+            target = json.dumps(
+                _chapter_payload(number, chapter),
+                ensure_ascii=False,
+                separators=(",", ":"),
             )
+            if not full and dest.exists() and dest.read_text(encoding="utf-8") == target:
+                skipped += 1
+                continue
+            dest.write_text(target, encoding="utf-8")
+            written += 1
+    return written, skipped
+
+
+def _copy_if_changed(src: Path, dest: Path) -> bool:
+    """Copies `src` to `dest` only when bytes differ. Returns True if copied."""
+    data = src.read_bytes()
+    if dest.exists() and dest.read_bytes() == data:
+        return False
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(data)
+    return True
+
+
+def _prune_stale(
+    output_dir: Path,
+    en: dict[int, dict[str, Any]],
+    es: dict[int, dict[str, Any]],
+) -> int:
+    """Removes chapter JSON files no longer present in the caches. Returns count removed."""
+    removed = 0
+    for lang, data in (("en", en), ("es", es)):
+        lang_dir = output_dir / "data" / "ch" / lang
+        if not lang_dir.exists():
+            continue
+        keep = {f"{number:04d}.json" for number in data}
+        for path in lang_dir.iterdir():
+            if path.is_file() and path.suffix == ".json" and path.name not in keep:
+                path.unlink()
+                removed += 1
+    return removed
+
+
+def _index_comparable(index: dict[str, Any]) -> str:
+    """Canonical JSON for index content, ignoring the volatile `generated` timestamp."""
+    copy = json.loads(json.dumps(index))
+    copy.get("meta", {}).pop("generated", None)
+    return json.dumps(copy, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def _sync_index(data_dir: Path, index: dict[str, Any]) -> bool:
+    """Writes index.json only when its content changed. Returns True if it was written."""
+    path = data_dir / "index.json"
+    if path.exists():
+        try:
+            existing = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001 - corrupt index is simply regenerated
+            existing = None
+        if existing is not None and _index_comparable(existing) == _index_comparable(index):
+            return False
+    data_dir.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(index, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+    return True
 
 
 def build_site(
@@ -222,8 +314,18 @@ def build_site(
     output_dir: Path,
     web_dir: Path,
     cover_path: Path | None = None,
+    *,
+    full: bool = False,
+    prune: bool = False,
+    stats: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Generates the complete static site and returns the index payload."""
+    """Generates the static site and returns the index payload.
+
+    Incremental by default: only new/changed chapters and a changed index are
+    written. Pass ``full=True`` to wipe and regenerate everything, and
+    ``prune=True`` to delete chapter files that no longer exist in the caches.
+    When ``stats`` is provided it is filled with counters for reporting.
+    """
     en = _load_chapters(en_cache, EN_RE)
     es = _load_chapters(es_cache, ES_RE)
     if not en and not es:
@@ -231,13 +333,13 @@ def build_site(
             f"No se encontraron capítulos en {en_cache} ni en {es_cache}."
         )
 
-    if output_dir.exists():
+    if full and output_dir.exists():
         shutil.rmtree(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
     if not web_dir.exists():
         raise FileNotFoundError(f"No existe la carpeta de plantillas web: {web_dir}")
-    shutil.copytree(web_dir, output_dir, dirs_exist_ok=True)
+    _sync_tree(web_dir, output_dir)
 
     assets_dir = output_dir / "assets"
     assets_dir.mkdir(parents=True, exist_ok=True)
@@ -245,18 +347,26 @@ def build_site(
     cover_rel: str | None = None
     cover = cover_path if cover_path is not None else _default_cover()
     if cover is not None and cover.exists():
-        shutil.copy2(cover, assets_dir / "cover.webp")
+        _copy_if_changed(cover, assets_dir / "cover.webp")
         cover_rel = "assets/cover.webp"
 
-    _write_chapter_files(output_dir, en, es)
+    written, skipped = _sync_chapter_files(output_dir, en, es, full=full)
+    pruned = _prune_stale(output_dir, en, es) if prune else 0
 
     index = build_index(en, es, cover_rel)
     data_dir = output_dir / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
-    (data_dir / "index.json").write_text(
-        json.dumps(index, ensure_ascii=False, separators=(",", ":")),
-        encoding="utf-8",
-    )
+    index_updated = _sync_index(data_dir, index)
+
+    if stats is not None:
+        stats.update(
+            {
+                "written": written,
+                "skipped": skipped,
+                "pruned": pruned,
+                "index_updated": index_updated,
+            }
+        )
     return index
 
 
@@ -269,13 +379,33 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--en-cache", type=Path, default=Path("output/.cache"), help="Caché de capítulos en inglés")
     parser.add_argument("--es-cache", type=Path, default=Path("output_es/.cache"), help="Caché de capítulos en español")
     parser.add_argument("--cover", type=Path, default=None, help="Imagen de portada (opcional)")
+    parser.add_argument(
+        "--full",
+        action="store_true",
+        help="Regenera todo desde cero (borra la salida y reescribe todos los archivos)",
+    )
+    parser.add_argument(
+        "--prune",
+        action="store_true",
+        help="Elimina capítulos de la salida que ya no existen en las cachés",
+    )
     return parser.parse_args(argv)
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(sys.argv[1:] if argv is None else argv)
+    stats: dict[str, Any] = {}
     try:
-        index = build_site(args.en_cache, args.es_cache, args.output, args.web, args.cover)
+        index = build_site(
+            args.en_cache,
+            args.es_cache,
+            args.output,
+            args.web,
+            args.cover,
+            full=args.full,
+            prune=args.prune,
+            stats=stats,
+        )
     except Exception as exc:  # noqa: BLE001 - CLI boundary
         print(f"Error: {exc}", file=sys.stderr)
         return 1
@@ -287,6 +417,14 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  Capítulos ES:   {meta['counts']['es']}")
     print(f"  Volúmenes:      {len(index['volumes'])}")
     print(f"  Portada:        {'sí' if meta['cover'] else 'no'}")
+    files_line = (
+        f"  Archivos:       {stats.get('written', 0)} escritos, "
+        f"{stats.get('skipped', 0)} sin cambios"
+    )
+    if stats.get("pruned"):
+        files_line += f", {stats['pruned']} podados"
+    print(files_line)
+    print(f"  index.json:     {'actualizado' if stats.get('index_updated') else 'sin cambios'}")
     print("\nPara previsualizar localmente:")
     print(f"  python -m http.server -d {args.output}")
     return 0

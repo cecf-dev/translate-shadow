@@ -38,7 +38,7 @@ def caches(tmp_path):
     return en, es
 
 
-def _build(tmp_path, caches):
+def _build(tmp_path, caches, **kwargs):
     en, es = caches
     out = tmp_path / "site"
     index = build_site(
@@ -47,8 +47,17 @@ def _build(tmp_path, caches):
         output_dir=out,
         web_dir=WEB_DIR,
         cover_path=tmp_path / "no-cover.webp",
+        **kwargs,
     )
     return out, index
+
+
+def _snapshot(root: Path) -> dict[str, bytes]:
+    return {
+        path.relative_to(root).as_posix(): path.read_bytes()
+        for path in sorted(root.rglob("*"))
+        if path.is_file()
+    }
 
 
 def test_generates_site_and_assets(tmp_path, caches):
@@ -103,6 +112,63 @@ def test_chapter_files_keep_blocks(tmp_path, caches):
 
     vol0 = json.loads((out / "data" / "ch" / "es" / "0000.json").read_text(encoding="utf-8"))
     assert vol0["chapter_summary"] == "Resumen 0."
+
+
+def test_incremental_is_idempotent(tmp_path, caches):
+    out, _ = _build(tmp_path, caches)
+    first = _snapshot(out)
+
+    _build(tmp_path, caches)
+
+    assert _snapshot(out) == first
+
+
+def test_incremental_rewrites_only_changed_chapter(tmp_path, caches):
+    out, _ = _build(tmp_path, caches)
+    first = _snapshot(out)
+
+    en, _ = caches
+    _write_chapter(en / "ch_0001.json", 1, "Chapter 1: Renamed", "English one.")
+    _build(tmp_path, caches)
+    second = _snapshot(out)
+
+    changed = {name for name in first if first[name] != second.get(name)}
+    assert changed == {"data/ch/en/0001.json", "data/index.json"}
+
+
+def test_incremental_adds_new_chapter(tmp_path, caches):
+    out, _ = _build(tmp_path, caches)
+    en, _ = caches
+    _write_chapter(en / "ch_0003.json", 3, "Chapter 3: New", "New one.")
+
+    _, index = _build(tmp_path, caches)
+
+    assert (out / "data" / "ch" / "en" / "0003.json").exists()
+    assert index["meta"]["counts"]["en"] == 6
+
+
+def test_full_rebuild_removes_stray_files(tmp_path, caches):
+    out, _ = _build(tmp_path, caches)
+    stray = out / "data" / "ch" / "en" / "9999.json"
+    stray.write_text("{}", encoding="utf-8")
+
+    _build(tmp_path, caches, full=True)
+
+    assert not stray.exists()
+
+
+def test_prune_removes_stale_chapter(tmp_path, caches):
+    out, _ = _build(tmp_path, caches)
+    en, _ = caches
+    (en / "ch_0002.json").unlink()
+    stale = out / "data" / "ch" / "en" / "0002.json"
+    assert stale.exists()
+
+    _build(tmp_path, caches)
+    assert stale.exists()
+
+    _build(tmp_path, caches, prune=True)
+    assert not stale.exists()
 
 
 def test_no_caches_raises(tmp_path):
