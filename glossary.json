@@ -136,6 +136,36 @@
       "always_include": false,
       "note": "Atributo/estado. Traducir SIEMPRE como 'Cautivo'; nunca dejar 'Enthralled' en inglés."
     },
+    "Mongrel": {
+      "es": "Mongrel",
+      "always_include": false,
+      "note": "Usar 'Mongrel' SOLO cuando sea el alias de Sunny (su nombre de combatiente en Dreamscape, normalmente con mayúscula). Si se usa en general o como insulto (p. ej. antes del cap. 392, o 'mongrel' en minúscula), traducir como 'mestizo/mestiza'."
+    },
+    "Mordant Mimic": {
+      "es": "Mímico Mordaz",
+      "always_include": false,
+      "note": "Criatura. Traducir SIEMPRE como 'Mímico Mordaz'; las referencias cortas a ella ('Mimic') como 'Mímico'."
+    },
+    "Dark Mirror": {
+      "es": "Espejo Oscuro",
+      "always_include": false,
+      "note": "Encantamiento/arma. Traducir SIEMPRE como 'Espejo Oscuro'; nunca dejar 'Dark Mirror'."
+    },
+    "my Lord and Lady": {
+      "es": "mi Lord y mi Lady",
+      "always_include": false,
+      "note": "Tratamiento. Mantener 'Lord' y 'Lady' en inglés; nunca 'señor/señora'."
+    },
+    "my Lord": {
+      "es": "mi Lord",
+      "always_include": false,
+      "note": "Tratamiento. Mantener 'Lord'; nunca 'mi señor'."
+    },
+    "my Lady": {
+      "es": "mi Lady",
+      "always_include": false,
+      "note": "Tratamiento. Mantener 'Lady'; nunca 'mi señora'."
+    },
     "True Name": {
       "es": "Nombre Verdadero",
       "always_include": true
@@ -511,14 +541,14 @@
     "Lord": {
       "es": "Lord",
       "gender": "masculino",
-      "keep_name": false,
-      "note": ""
+      "keep_name": true,
+      "note": "Título nobiliario. Mantener 'Lord' sin traducir (nunca 'Señor')."
     },
     "Lady": {
       "es": "Lady",
-      "gender": "masculino",
-      "keep_name": false,
-      "note": ""
+      "gender": "femenino",
+      "keep_name": true,
+      "note": "Título nobiliario. Mantener 'Lady' sin traducir (nunca 'Señora' ni 'Dama')."
     }
   },
   "discovered_entities": {
