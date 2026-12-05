@@ -121,6 +121,11 @@
       "always_include": false,
       "note": "Atributo heredado del linaje de El Tejedor. Siempre traducir como 'Tejido de Sangre'."
     },
+    "Hollow": {
+      "es": "Hueco",
+      "always_include": false,
+      "note": "Persona cuyo espíritu fue destruido, dejando el cuerpo vacío. Plural: Huecos. NUNCA traducir como 'Vacío'."
+    },
     "Flaw": {
       "es": "Defecto",
       "always_include": true,
