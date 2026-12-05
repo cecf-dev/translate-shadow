@@ -116,6 +116,11 @@
       "es": "Atributo",
       "always_include": true
     },
+    "Blood Weave": {
+      "es": "Tejido de Sangre",
+      "always_include": false,
+      "note": "Atributo heredado del linaje de El Tejedor. Siempre traducir como 'Tejido de Sangre'."
+    },
     "Flaw": {
       "es": "Defecto",
       "always_include": true,
