@@ -1,0 +1,654 @@
+{
+  "_meta": {
+    "description": "Glosario canónico para traducir Shadow Slave al español de forma 100% consistente.",
+    "source": "Volumen 0_ Volumen Auxiliar.txt + términos recurrentes de la novela",
+    "rules": [
+      "Respeta siempre la equivalencia exacta de cada término en este glosario; no alternes sinónimos.",
+      "Mantén los nombres propios marcados con keep_name=true exactamente en su forma original y respeta su género gramatical.",
+      "Usa español neutro/latino natural, fluido para lectura en voz alta (TTS).",
+      "Los mensajes del sistema entre corchetes [...] deben traducirse al español conservando los corchetes."
+    ]
+  },
+  "terminology": {
+    "The Nightmare Spell": {
+      "es": "El Hechizo de Pesadilla",
+      "always_include": true,
+      "note": "También 'Nightmare Spell' -> 'Hechizo de Pesadilla'; 'the Spell' -> 'el Hechizo'."
+    },
+    "Nightmare Spell": {
+      "es": "Hechizo de Pesadilla",
+      "always_include": true
+    },
+    "Spell": {
+      "es": "Hechizo",
+      "always_include": true,
+      "note": "Solo cuando se refiere al Nightmare Spell (con mayúscula)."
+    },
+    "Nightmare": {
+      "es": "Pesadilla",
+      "always_include": true,
+      "note": "First/Second/Third/Fourth/Fifth Nightmare -> Primera/Segunda/Tercera/Cuarta/Quinta Pesadilla."
+    },
+    "Seed of Nightmare": {
+      "es": "Semilla de Pesadilla",
+      "always_include": true
+    },
+    "Nightmare Creature": {
+      "es": "Criatura de Pesadilla",
+      "always_include": true,
+      "note": "Plural: Criaturas de Pesadilla."
+    },
+    "Dream Realm": {
+      "es": "Reino de los Sueños",
+      "always_include": true
+    },
+    "waking world": {
+      "es": "mundo de la vigilia",
+      "always_include": false
+    },
+    "real world": {
+      "es": "mundo real",
+      "always_include": false
+    },
+    "Gate": {
+      "es": "Portal",
+      "always_include": true,
+      "note": "Distinguir estrictamente de 'Gateway' (que es Umbral). Plural: Portales."
+    },
+    "Gateway": {
+      "es": "Umbral",
+      "always_include": true,
+      "note": "Distinguir estrictamente de 'Gate' (Portal). Punto de anclaje y salida del Reino de los Sueños. Plural: Umbrales."
+    },
+    "Citadel": {
+      "es": "Ciudadela",
+      "always_include": true
+    },
+    "Memory": {
+      "es": "Recuerdo",
+      "always_include": true,
+      "note": "SIEMPRE traducir como 'Recuerdo' (plural: 'Recuerdos'). NUNCA usar 'Memoria'."
+    },
+    "Enchantment": {
+      "es": "Encantamiento",
+      "always_include": true
+    },
+    "Echo": {
+      "es": "Eco",
+      "always_include": true,
+      "note": "Plural: Ecos."
+    },
+    "Soul Core": {
+      "es": "Núcleo del Alma",
+      "always_include": true,
+      "note": "Plural: Núcleos del Alma."
+    },
+    "Soul Shard": {
+      "es": "Fragmento de Alma",
+      "always_include": true,
+      "note": "Plural: Fragmentos de Alma."
+    },
+    "Soul Essence": {
+      "es": "Esencia del Alma",
+      "always_include": true
+    },
+    "Soul Sea": {
+      "es": "Mar del Alma",
+      "always_include": true
+    },
+    "Soul Rank": {
+      "es": "Rango del Alma",
+      "always_include": true
+    },
+    "Aspect": {
+      "es": "Aspecto",
+      "always_include": true
+    },
+    "Aspect Ability": {
+      "es": "Habilidad de Aspecto",
+      "always_include": true
+    },
+    "Transformation Ability": {
+      "es": "Habilidad de Transformación",
+      "always_include": false
+    },
+    "Attribute": {
+      "es": "Atributo",
+      "always_include": true
+    },
+    "Flaw": {
+      "es": "Defecto",
+      "always_include": true,
+      "note": "SIEMPRE traducir como 'Defecto'. NUNCA usar 'Falla' o 'Imperfección'."
+    },
+    "True Name": {
+      "es": "Nombre Verdadero",
+      "always_include": true
+    },
+    "Class": {
+      "es": "Clase",
+      "always_include": true
+    },
+    "Tier": {
+      "es": "Nivel",
+      "always_include": true,
+      "note": "Ej.: Tier-Five Awakened Memory -> Recuerdo Despertado de Nivel Cinco."
+    },
+    "Call": {
+      "es": "Llamado",
+      "always_include": false,
+      "note": "Cuando se refiere al Llamado de la Pesadilla ('the Call')."
+    },
+    "Aspirant": {
+      "es": "Aspirante",
+      "always_include": false
+    },
+    "Shadow": {
+      "es": "Sombra",
+      "always_include": true,
+      "note": "Como elemento/criatura/título; no traducir si forma parte de un nombre en inglés que deba conservarse."
+    }
+  },
+  "human_ranks_and_hierarchy": {
+    "Dormant": {
+      "es": "Latente",
+      "note": "Rango del Alma 1."
+    },
+    "Awakened": {
+      "es": "Despertado / Despertada",
+      "note": "Rango del Alma 2 y término general para portadores del Hechizo. Ajustar género según personaje."
+    },
+    "Ascended": {
+      "es": "Ascendido / Ascendida",
+      "note": "Rango del Alma 3."
+    },
+    "Transcendent": {
+      "es": "Trascendente",
+      "note": "Rango del Alma 4."
+    },
+    "Supreme": {
+      "es": "Supremo / Suprema",
+      "note": "Rango del Alma 5."
+    },
+    "Sacred": {
+      "es": "Sagrado / Sagrada",
+      "note": "Rango del Alma 6."
+    },
+    "Divine": {
+      "es": "Divino / Divina",
+      "note": "Rango del Alma 7."
+    },
+    "Sleeper": {
+      "es": "Durmiente",
+      "note": "Nombre coloquial para humanos de rango Latente."
+    },
+    "Master": {
+      "es": "Maestro / Maestra",
+      "note": "Nombre coloquial para humanos de rango Ascendido."
+    },
+    "Saint": {
+      "es": "Santo / Santa",
+      "note": "Nombre coloquial para humanos de rango Trascendente."
+    },
+    "Sovereign": {
+      "es": "Soberano / Soberana",
+      "note": "Nombre coloquial para humanos de rango Supremo."
+    }
+  },
+  "creature_ranks": {
+    "Dormant": "Latente",
+    "Awakened": "Despertado / Despertada",
+    "Fallen": "Caído / Caída",
+    "Corrupted": "Corrupto / Corrupta",
+    "Great": "Gran / Grande",
+    "Cursed": "Maldito / Maldita",
+    "Unholy": "Profano / Profana"
+  },
+  "creature_classes": {
+    "Beast": "Bestia (1 núcleo)",
+    "Monster": "Monstruo (2 núcleos)",
+    "Demon": "Demonio (3 núcleos — distinguir de Diablo)",
+    "Devil": "Diablo (4 núcleos — distinguir de Demonio)",
+    "Tyrant": "Tirano (5 núcleos)",
+    "Terror": "Terror (6 núcleos)",
+    "Titan": "Titán (7 núcleos)"
+  },
+  "characters": {
+    "Sunny": {
+      "es": "Sunny",
+      "gender": "masculino",
+      "keep_name": true,
+      "always_include": true,
+      "note": "Protagonista. NO traducir a 'Soleado'. Su nombre civil es Sunless (también mantener Sunless)."
+    },
+    "Sunless": {
+      "es": "Sunless",
+      "gender": "masculino",
+      "keep_name": true,
+      "always_include": true,
+      "note": "Nombre real de Sunny. NO traducir a 'Sin Sol'."
+    },
+    "Lost from Light": {
+      "es": "Perdido de la Luz",
+      "gender": "masculino",
+      "keep_name": false,
+      "always_include": true,
+      "note": "Nombre Verdadero de Sunny."
+    },
+    "Nephis": {
+      "es": "Nephis",
+      "gender": "femenino",
+      "keep_name": true,
+      "always_include": true,
+      "note": "Protagonista femenina. NO traducir."
+    },
+    "Changing Star": {
+      "es": "Estrella Cambiante",
+      "gender": "femenino",
+      "keep_name": false,
+      "always_include": true,
+      "note": "Nombre Verdadero / título de Nephis."
+    },
+    "Cassie": {
+      "es": "Cassie",
+      "gender": "femenino",
+      "keep_name": true,
+      "always_include": true,
+      "note": "También Cassia. Personaje femenino ciego."
+    },
+    "Cassia": {
+      "es": "Cassia",
+      "gender": "femenino",
+      "keep_name": true
+    },
+    "Song of the Fallen": {
+      "es": "Canción de los Caídos",
+      "gender": "femenino",
+      "keep_name": false,
+      "note": "Nombre Verdadero de Cassie."
+    },
+    "Effie": {
+      "es": "Effie",
+      "gender": "femenino",
+      "keep_name": true,
+      "always_include": true,
+      "note": "Nombre real: Athena."
+    },
+    "Athena": {
+      "es": "Athena",
+      "gender": "femenino",
+      "keep_name": true
+    },
+    "Raised by Wolves": {
+      "es": "Criada por Lobos",
+      "gender": "femenino",
+      "keep_name": false,
+      "note": "Nombre Verdadero de Effie."
+    },
+    "Kai": {
+      "es": "Kai",
+      "gender": "masculino",
+      "keep_name": true,
+      "always_include": true,
+      "note": "Nombre artístico / apodo: Nightingale."
+    },
+    "Nightingale": {
+      "es": "Nightingale",
+      "gender": "masculino",
+      "keep_name": true,
+      "note": "Nombre artístico/título de Kai; mantener en inglés para coherencia con su nombre público."
+    },
+    "Jet": {
+      "es": "Jet",
+      "gender": "femenino",
+      "keep_name": true,
+      "always_include": true,
+      "note": "Alias: Soul Reaper (Segadora de Almas)."
+    },
+    "Soul Reaper": {
+      "es": "Segadora de Almas",
+      "gender": "femenino",
+      "keep_name": false,
+      "note": "Título de Jet."
+    },
+    "Mordret": {
+      "es": "Mordret",
+      "gender": "masculino",
+      "keep_name": true,
+      "always_include": true,
+      "note": "Alias: Prince of Nothing (Príncipe de la Nada)."
+    },
+    "Prince of Nothing": {
+      "es": "Príncipe de la Nada",
+      "gender": "masculino",
+      "keep_name": false
+    },
+    "Caster": {
+      "es": "Caster",
+      "gender": "masculino",
+      "keep_name": true
+    },
+    "Aiko": {
+      "es": "Aiko",
+      "gender": "femenino",
+      "keep_name": true
+    },
+    "Rain": {
+      "es": "Rain",
+      "gender": "femenino",
+      "keep_name": true,
+      "note": "Hermana menor de Sunny (también Rani). NO traducir a 'Lluvia'."
+    },
+    "Rani": {
+      "es": "Rani",
+      "gender": "femenino",
+      "keep_name": true
+    },
+    "Julius": {
+      "es": "Julius",
+      "gender": "masculino",
+      "keep_name": true
+    },
+    "Gunlaug": {
+      "es": "Gunlaug",
+      "gender": "masculino",
+      "keep_name": true
+    },
+    "Harus": {
+      "es": "Harus",
+      "gender": "masculino",
+      "keep_name": true
+    },
+    "Gemma": {
+      "es": "Gemma",
+      "gender": "masculino",
+      "keep_name": true,
+      "note": "OJO: Gemma es HOMBRE (cazador de Ciudad Oscura / Castillo Brillante)."
+    },
+    "Morgan": {
+      "es": "Morgan",
+      "gender": "femenino",
+      "keep_name": true
+    },
+    "Seishan": {
+      "es": "Seishan",
+      "gender": "femenino",
+      "keep_name": true
+    },
+    "Anvil": {
+      "es": "Anvil",
+      "gender": "masculino",
+      "keep_name": true,
+      "note": "Soberano del clan Valor. NO traducir a 'Yunque'."
+    },
+    "Ki Song": {
+      "es": "Ki Song",
+      "gender": "femenino",
+      "keep_name": true,
+      "note": "Soberana del clan Song."
+    },
+    "Asterion": {
+      "es": "Asterion",
+      "gender": "masculino",
+      "keep_name": true
+    },
+    "Tyris": {
+      "es": "Tyris",
+      "gender": "femenino",
+      "keep_name": true,
+      "note": "Título: Sky Tide (Marea del Cielo)."
+    },
+    "Roan": {
+      "es": "Roan",
+      "gender": "masculino",
+      "keep_name": true
+    },
+    "Cormac": {
+      "es": "Cormac",
+      "gender": "masculino",
+      "keep_name": true
+    },
+    "Noctis": {
+      "es": "Noctis",
+      "gender": "masculino",
+      "keep_name": true
+    },
+    "Solvane": {
+      "es": "Solvane",
+      "gender": "femenino",
+      "keep_name": true
+    },
+    "Obel": {
+      "es": "Obel",
+      "gender": "masculino",
+      "keep_name": true
+    },
+    "Beth": {
+      "es": "Beth",
+      "gender": "femenino",
+      "keep_name": true
+    },
+    "Luster": {
+      "es": "Luster",
+      "gender": "masculino",
+      "keep_name": true
+    },
+    "Quentin": {
+      "es": "Quentin",
+      "gender": "masculino",
+      "keep_name": true
+    },
+    "Kim": {
+      "es": "Kim",
+      "gender": "femenino",
+      "keep_name": true
+    },
+    "Dorn": {
+      "es": "Dorn",
+      "gender": "masculino",
+      "keep_name": true
+    },
+    "Belle": {
+      "es": "Belle",
+      "gender": "masculino",
+      "keep_name": true,
+      "note": "OJO: Belle (de la Primera Compañía Irregular) es HOMBRE."
+    },
+    "Samara": {
+      "es": "Samara",
+      "gender": "femenino",
+      "keep_name": true
+    },
+    "Winter": {
+      "es": "Winter",
+      "gender": "femenino",
+      "keep_name": true
+    },
+    "Auro": {
+      "es": "Auro",
+      "gender": "masculino",
+      "keep_name": true
+    },
+    "Weaver": {
+      "es": "El Tejedor",
+      "gender": "masculino",
+      "keep_name": false,
+      "note": "Demonio del Destino (Daemon of Fate)."
+    },
+    "Saint": {
+      "es": "Santa",
+      "gender": "femenino",
+      "keep_name": false,
+      "note": "Cuando se refiere a la Sombra/Eco de piedra de Sunny (es femenino: 'Santa' / 'Santa de Piedra'). Cuando es rango humano, usar Santo/Santa según género."
+    },
+    "Serpent": {
+      "es": "Serpiente",
+      "gender": "femenino",
+      "keep_name": false,
+      "note": "Soul Serpent -> Serpiente del Alma (femenino en español)."
+    },
+    "Imp": {
+      "es": "Diablillo",
+      "gender": "masculino",
+      "keep_name": false,
+      "note": "También Fiend -> Demonio / Demondillo según contexto, o mantener Fiend consistente."
+    }
+  },
+  "discovered_entities": {
+    "Temple Slave": {
+      "es": "Esclavo de Templo",
+      "kind": "Aspect",
+      "gender": "masculino",
+      "note": "Aspecto inicial de Sunny"
+    },
+    "Shadow God": {
+      "es": "Dios de la Sombra",
+      "kind": "Deity",
+      "gender": "masculino",
+      "note": "Dios cuyo templo fue destruido recientemente"
+    },
+    "War God": {
+      "es": "Dios de la Guerra",
+      "kind": "Deity",
+      "gender": "masculino",
+      "note": "Deidad que protege al Imperio"
+    },
+    "Imperial soldiers": {
+      "es": "soldados imperiales",
+      "kind": "group",
+      "gender": "masculino",
+      "note": "Soldados del Imperio que custodian la caravana de esclavos."
+    },
+    "Imperials": {
+      "es": "imperiales",
+      "kind": "group",
+      "gender": "masculino",
+      "note": "Soldados o ciudadanos del Imperio."
+    },
+    "Mountain King": {
+      "es": "Rey de la Montaña",
+      "kind": "Criatura de Pesadilla",
+      "gender": "masculino",
+      "note": "Tirano de la quinta categoría en la Primera Pesadilla de Sunny."
+    },
+    "Shifty": {
+      "es": "Sospechoso",
+      "kind": "personaje",
+      "gender": "masculino",
+      "note": "Compañero esclavo de Sunny."
+    },
+    "Scholar": {
+      "es": "Erudito",
+      "kind": "personaje",
+      "gender": "masculino",
+      "note": "Compañero esclavo anciano."
+    },
+    "Hero": {
+      "es": "Héroe",
+      "kind": "personaje",
+      "gender": "masculino",
+      "note": "Joven soldado Despertado que combate al tirano."
+    },
+    "Silver Bell": {
+      "es": "Campana de Plata",
+      "kind": "Memory",
+      "gender": "femenino",
+      "note": "Recuerdo obtenido por Sunny tras matar al soldado moribundo."
+    },
+    "mountain sickness": {
+      "es": "mal de altura",
+      "kind": "condition",
+      "gender": "masculino",
+      "note": "Enfermedad por la altitud"
+    },
+    "Bloodbane": {
+      "spanish": "Hielasangre",
+      "kind": "poison",
+      "gender": "masculine",
+      "note": "Planta o sustancia tóxica utilizada como veneno"
+    },
+    "broad-shouldered man": {
+      "spanish": "hombre de hombros anchos",
+      "kind": "person",
+      "gender": "masculino",
+      "note": "Un esclavo que camina delante de Sunny en la caravana."
+    },
+    "young soldier": {
+      "es": "joven soldado",
+      "kind": "person",
+      "gender": "masculino",
+      "note": "Soldado imperial compasivo que intenta darle agua a Sunny."
+    },
+    "older soldier": {
+      "es": "soldado mayor",
+      "kind": "person",
+      "gender": "masculino",
+      "note": "Soldado imperial cruel y estricto que azota a Sunny."
+    },
+    "Fated": {
+      "es": "Destinado",
+      "kind": "Attribute",
+      "gender": "masculine",
+      "note": "Atributo innato de Sunny"
+    },
+    "Mark of Divinity": {
+      "es": "Marca de Divinidad",
+      "kind": "Attribute",
+      "gender": "masculine",
+      "note": "Atributo del Aspecto Temple Slave"
+    },
+    "Child of Shadows": {
+      "es": "Hijo de las Sombras",
+      "kind": "Attribute",
+      "gender": "masculine",
+      "note": "Atributo del Aspecto Temple Slave"
+    },
+    "Mountain King's Larva": {
+      "es": "Larva del Rey de la Montaña",
+      "kind": "Criatura de Pesadilla",
+      "gender": "femenino",
+      "note": "Larva del Rey de la Montaña, bestia latente."
+    },
+    "oxen": {
+      "es": "bueyes",
+      "kind": "animal",
+      "gender": "masculino",
+      "note": "Animales de carga del convoy"
+    },
+    "fur cloak": {
+      "es": "capa de piel",
+      "kind": "item",
+      "gender": "femenino",
+      "note": ""
+    },
+    "short sword": {
+      "es": "espada corta",
+      "kind": "item",
+      "gender": "femenino",
+      "note": ""
+    }
+  },
+  "locations_and_factions": {
+    "Forgotten Shore": "Costa Olvidada",
+    "Dark City": "Ciudad Oscura",
+    "Bright Castle": "Castillo Brillante",
+    "Crimson Spire": "Aguja Carmesí",
+    "Hollow Mountains": "Montañas Huecas",
+    "Chained Isles": "Islas Encadenadas",
+    "Ivory Tower": "Torre de Marfil",
+    "Red Colosseum": "Coliseo Rojo",
+    "Tomb of Ariel": "Tumba de Ariel",
+    "Great River": "Gran Río",
+    "Antarctica": "Antártida",
+    "Falcon Scott": "Falcon Scott",
+    "Godgrave": "Godgrave",
+    "Bastion": "Bastión",
+    "Ravenheart": "Ravenheart",
+    "Underworld": "Inframundo",
+    "Shadow Realm": "Reino de las Sombras",
+    "Fire Keepers": "Guardianes del Fuego",
+    "Valor": "Valor (Clan Valor — mantener 'Valor')",
+    "Song": "Song (Clan Song — mantener 'Song')",
+    "House of Night": "Casa de la Noche"
+  }
+}

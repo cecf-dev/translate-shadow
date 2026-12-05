@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark" data-font="serif">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Lee Shadow Slave en inglés o español. Traducción de fans para fans." />
+  <title>Shadow Slave — Lectura (EN/ES)</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="brand" aria-label="Ir a la biblioteca">Shadow<span>Slave</span></a>
+
+    <div class="lang-toggle" role="group" aria-label="Idioma de lectura">
+      <button type="button" data-lang="en" id="lang-en">EN</button>
+      <button type="button" data-lang="es" id="lang-es">ES</button>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="tools" role="toolbar" aria-label="Herramientas de lectura">
+      <button type="button" id="btn-font-dec" title="Reducir letra" aria-label="Reducir letra">A−</button>
+      <button type="button" id="btn-font-inc" title="Aumentar letra" aria-label="Aumentar letra">A+</button>
+      <button type="button" id="btn-font" title="Cambiar tipografía" aria-label="Cambiar tipografía">Aa</button>
+      <button type="button" id="btn-theme" title="Cambiar tema" aria-label="Cambiar tema">☀</button>
+      <button type="button" id="btn-tts" title="Leer en voz alta" aria-label="Leer en voz alta">🔊</button>
+      <a href="#/" class="btn-home" title="Biblioteca" aria-label="Biblioteca">☰</a>
+    </div>
+  </header>
+
+  <main id="app" aria-live="polite">
+    <p class="loading">Cargando…</p>
+  </main>
+
+  <footer class="footer">
+    <p id="disclaimer">Shadow Slave es una obra de Guiltythree. Este sitio es una traducción de fans para fans, sin fines de lucro ni afiliación con el autor o la editorial.</p>
+    <p class="footer-small">Contenido original © Guiltythree · Sitio no oficial</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

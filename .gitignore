@@ -1,0 +1,15 @@
+# Secretos
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Salidas generadas (grandes, reproducibles)
+output/
+output_es/
+*.epub
+.cover.webp
