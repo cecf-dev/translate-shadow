@@ -414,7 +414,10 @@ def _translate_in_chunks(
                 try:
                     varied_prompt = (
                         chunk_prompt
-                        + "\nNota de estilo: Redacta en español natural, expresivo y fluido, evitando calcos literales."
+                        + "\nNOTA CRÍTICA ANTI-REPETICIÓN: No reproduzcas traducciones ni textos existentes. "
+                        "Reescribe cada párrafo con tus propias palabras y una estructura de frase algo distinta, "
+                        "conservando fielmente el significado, los nombres propios y el glosario. "
+                        "Evita cualquier coincidencia literal con textos ya publicados."
                     )
                     res = call_gemini_translate(
                         session=session,
