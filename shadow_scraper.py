@@ -15,6 +15,9 @@ import requests
 from bs4 import BeautifulSoup, Tag
 
 from epub_builder import ChapterData, build_epub
+from volumes import REFERENCE_VOLUMES
+
+PROJECT_ROOT = Path(__file__).resolve().parent
 
 BASE_URL = "https://shadowslave.space/chapters/{num}/"
 COVER_URL = "https://manga.xtdz.top/shadow-slave/cover.webp"
@@ -22,22 +25,6 @@ USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
-
-# Reference guide shown in interactive mode (user always confirms exact start/end range).
-REFERENCE_VOLUMES = [
-    ("Vol. 1: Child of Shadows", 1, 95),
-    ("Vol. 2: Demon of Change", 96, 350),
-    ("Vol. 3: Prince of Nothing", 351, 600),
-    ("Vol. 4: Chain Breaker", 601, 750),
-    ("Vol. 5: Dread Night", 751, 1060),
-    ("Vol. 6: All the Devils Are Here", 1061, 1230),
-    ("Vol. 7: The Tomb of Ariel", 1231, 1590),
-    ("Vol. 8: Lord of Shadows", 1591, 1840),
-    ("Vol. 9: Throne of War", 1841, 2260),
-    ("Vol. 10: Dark Lord's Travelogue", 2261, 2720),
-    ("Vol. 11: The Song of Ariadne", 2721, 3000),
-    ("Vol. 12: Prelude to Apocalypse", 3001, 3160),
-]
 
 TITLE_PREFIX_RE = re.compile(
     r"^(?:Shadow Slave\s+Chapter\s+\d+\s*[-–]\s*)?"
@@ -223,8 +210,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("output"),
-        help="Base output directory (default: ./output)",
+        default=PROJECT_ROOT / "output",
+        help="Base output directory (default: <project>/output)",
     )
     parser.add_argument(
         "--workers",

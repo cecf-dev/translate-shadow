@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import html
 import io
+import re
 import sys
 import uuid
 import zipfile
@@ -61,8 +62,12 @@ hr.scene-break {
 """.strip()
 
 
+_INVALID_XML_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+
+
 def _xml_escape(text: str) -> str:
-    return html.escape(text, quote=True)
+    cleaned = _INVALID_XML_RE.sub("", text)
+    return html.escape(cleaned, quote=True)
 
 
 def _convert_cover_to_jpeg(cover_bytes: bytes | None) -> bytes | None:

@@ -7,6 +7,7 @@ import json
 import os
 import re
 import sys
+import threading
 import time
 from pathlib import Path
 from typing import Any
@@ -14,11 +15,13 @@ from typing import Any
 import requests
 
 from epub_builder import ChapterData, build_epub
-from shadow_scraper import COVER_URL, REFERENCE_VOLUMES, USER_AGENT, fetch_chapter, slugify
+from shadow_scraper import COVER_URL, USER_AGENT, fetch_chapter, slugify
+from volumes import REFERENCE_VOLUMES
 
+PROJECT_ROOT = Path(__file__).resolve().parent
 GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 DEFAULT_MODEL = "gemini-2.5-flash"
-VOL0_PATH = Path("Volumen 0_ Volumen Auxiliar.txt")
+VOL0_PATH = PROJECT_ROOT / "Volumen 0_ Volumen Auxiliar.txt"
 
 SAFETY_SETTINGS = [
     {"category": "HARM_CATEGORY_HARASSMENT", "threshold": "BLOCK_ONLY_HIGH"},
@@ -46,6 +49,11 @@ class BlockCountError(BlockValidationError):
 
 class EmptyBlockError(BlockValidationError):
     """Raised when one or more translated blocks are empty."""
+
+
+class AllKeysExhaustedError(RuntimeError):
+    """Raised when every API key in the rotation has hit its quota limit."""
+
 
 RESPONSE_SCHEMA: dict[str, Any] = {
     "type": "OBJECT",
@@ -84,31 +92,131 @@ REGLAS OBLIGATORIAS:
    - Si el texto original tiene comillas dobles ("...") para diálogos hablados o citas, CONSERVA exactamente las comillas dobles ("...") en español. Ejemplo: `"Are you lost?"` -> `"¿Estás perdido?"`. NUNCA las elimines ni las reemplaces por rayas (—) o comillas angulares («»).
    - Si el texto original tiene comillas simples ('...') para pensamientos internos, CONSERVA exactamente las comillas simples ('...') en español. Ejemplo: `'What is this?'` -> `'¿Qué es esto?'`. NUNCA las elimines ni las cambies por comillas dobles.
 5. MENSAJES DEL SISTEMA Y ESTILO: Traduce al español el 100% del texto (no dejes palabras comunes en inglés sin traducir salvo nombres propios con keep_name=true). Traduce los mensajes entre corchetes `[...]` conservando los corchetes. Mantén un español neutro moderno, natural y fluido para audiolibro/TTS. Adapta los modismos, sarcasmos y groserías del inglés (como "X my ass!", "bullshit", "damn") por equivalentes naturales en español actual (ej. "¡Y una mierda...!", "¡Ni hablar...!", "¡Sí, claro...!"), evitando tanto traducciones literales ("mi trasero", "mis nalgas") como expresiones anticuadas o de caricatura ("mis polainas", "caracoles", "recórcholis").
-6. CONTEXTO RODANTE: Devuelve `chapter_summary` (2-3 frases breves en español con hechos clave y personajes presentes) y en `new_entities` registra únicamente personajes o términos nuevos importantes que no estaban ya en el glosario (indicando género masculino/femenino/neutro si aplica)."""
+6. CONTEXTO RODANTE: Devuelve `chapter_summary` (2-3 frases breves en español con hechos clave y personajes presentes) y en `new_entities` registra únicamente personajes o términos nuevos importantes que no estaban ya en el glosario (indicando género masculino/femenino/neutro si aplica).
+7. REGISTRO Y TRATAMIENTO (DIÁLOGOS): Usa español neutro latinoamericano y NUNCA uses "vosotros" ni sus conjugaciones (di "ustedes": "saben", "tienen", "pueden", "den", "háganlo", "les doy"). Mantén la misma persona (tú/usted) dentro de una misma escena. Los subordinados se dirigen al capitán con "señor"/"mi capitán" y usted; Sunny, como capitán, da órdenes directas y secas con "tú" a su tripulación cercana (Samara, Luster, etc.) y con "ustedes" al grupo. No formalices órdenes, improperios ni sarcasmo: "Go bring me the best ones" -> "Ve y tráeme los mejores" (no "Vaya y tráigame"); "Move!" -> "¡Muévanse!" o "¡Vamos!" según el contexto. Evita el "usted" entre amigos o iguales cuando el original es coloquial."""
+
+
+def _read_env_file(path: Path) -> dict[str, str]:
+    """Parses `KEY=value` pairs from a .env file (ignores comments and blanks)."""
+    values: dict[str, str] = {}
+    if not path.exists():
+        return values
+    for line in path.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#") or "=" not in stripped:
+            continue
+        key, value = stripped.split("=", 1)
+        key = key.strip()
+        cleaned = value.strip().strip('"').strip("'")
+        if key and cleaned:
+            values[key] = cleaned
+    return values
+
+
+def _split_keys(raw: str) -> list[str]:
+    """Splits a comma/semicolon/whitespace separated list of keys."""
+    return [part for part in re.split(r"[,;\s]+", raw) if part]
+
+
+def _env_api_keys(values: dict[str, str]) -> list[str]:
+    """Extracts Gemini keys from an env mapping, supporting numbered variants."""
+    keys: list[str] = []
+    if "GEMINI_API_KEYS" in values:
+        keys.extend(_split_keys(values["GEMINI_API_KEYS"]))
+
+    numbered: list[tuple[int, str]] = []
+    for name, value in values.items():
+        if name == "GEMINI_API_KEY":
+            numbered.append((1, value))
+            continue
+        match = re.fullmatch(r"GEMINI_API_KEY_?(\d+)", name)
+        if match:
+            numbered.append((int(match.group(1)), value))
+
+    for _, value in sorted(numbered):
+        keys.extend(_split_keys(value))
+    return keys
+
+
+def load_api_keys(
+    cli_key: str | list[str] | None,
+    env_file: Path | None = None,
+) -> list[str]:
+    """Resolves Gemini API keys from CLI flags, environment variables and .env.
+
+    Supports ``GEMINI_API_KEY``, ``GEMINI_API_KEY2`` / ``GEMINI_API_KEY_2`` and
+    comma-separated ``GEMINI_API_KEYS``. Keys are de-duplicated preserving order.
+    """
+    cli_keys: list[str] = []
+    if isinstance(cli_key, str):
+        cli_keys = _split_keys(cli_key)
+    elif cli_key:
+        for item in cli_key:
+            cli_keys.extend(_split_keys(str(item)))
+
+    env_file = PROJECT_ROOT / ".env" if env_file is None else env_file
+    merged: dict[str, str] = _read_env_file(env_file)
+    # Real environment variables override the .env file.
+    merged.update(
+        {name: value for name, value in os.environ.items() if name.startswith("GEMINI_API_KEY")}
+    )
+
+    ordered = cli_keys + _env_api_keys(merged)
+    seen: set[str] = set()
+    keys: list[str] = []
+    for key in ordered:
+        if key and key not in seen:
+            seen.add(key)
+            keys.append(key)
+
+    if not keys:
+        raise RuntimeError(
+            "No se encontró ninguna API key de Gemini. Pásala con --api-key, como variable "
+            "de entorno GEMINI_API_KEY, o en un archivo .env (GEMINI_API_KEY, GEMINI_API_KEY2, "
+            "GEMINI_API_KEYS=clave1,clave2)."
+        )
+    return keys
 
 
 def load_api_key(cli_key: str | None) -> str:
-    """Resolves Gemini API key from CLI flag, environment variable, or .env file."""
-    if cli_key and cli_key.strip():
-        return cli_key.strip()
-    env_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if env_key:
-        return env_key
-    env_file = Path(".env")
-    if env_file.exists():
-        for line in env_file.read_text(encoding="utf-8").splitlines():
-            stripped = line.strip()
-            if not stripped or stripped.startswith("#") or "=" not in stripped:
-                continue
-            k, v = stripped.split("=", 1)
-            if k.strip() == "GEMINI_API_KEY":
-                cleaned = v.strip().strip('"').strip("'")
-                if cleaned:
-                    return cleaned
-    raise RuntimeError(
-        "No se encontró GEMINI_API_KEY. Pásala con --api-key, como variable de entorno "
-        "GEMINI_API_KEY, o en un archivo .env con la línea GEMINI_API_KEY=tu_clave."
-    )
+    """Backwards-compatible helper returning the first resolved key."""
+    return load_api_keys(cli_key)[0]
+
+
+class ApiKeyRotator:
+    """Thread-safe round-robin rotation that skips keys with exhausted quota."""
+
+    def __init__(self, keys: list[str]) -> None:
+        if not keys:
+            raise ValueError("Se requiere al menos una API key.")
+        self._keys = tuple(keys)
+        self._index = 0
+        self._exhausted: set[str] = set()
+        self._lock = threading.Lock()
+
+    def next(self) -> str:
+        with self._lock:
+            total = len(self._keys)
+            for _ in range(total):
+                key = self._keys[self._index % total]
+                self._index += 1
+                if key not in self._exhausted:
+                    return key
+            raise AllKeysExhaustedError(
+                "Todas las API keys de Gemini alcanzaron su límite de cuota."
+            )
+
+    def mark_exhausted(self, key: str) -> None:
+        """Disables a key so future rotations skip it (e.g. after a 429)."""
+        with self._lock:
+            self._exhausted.add(key)
+
+    def available(self) -> bool:
+        with self._lock:
+            return any(key not in self._exhausted for key in self._keys)
+
+    def __len__(self) -> int:
+        return len(self._keys)
 
 
 def load_json_dict(path: Path, default: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -230,7 +338,7 @@ def _find_missing_quote_indices(source_texts: list[str], translated_texts: list[
 
 def call_gemini_translate(
     session: requests.Session,
-    api_key: str,
+    api_key: str | ApiKeyRotator,
     model: str,
     prompt_text: str,
     expected_count: int,
@@ -238,47 +346,96 @@ def call_gemini_translate(
     temperature: float = 0.2,
     retries: int = 4,
 ) -> dict[str, Any]:
-    """Calls Gemini REST API with structured JSON output and validates block count."""
+    """Calls Gemini REST API with structured JSON output and validates block count.
+
+    ``api_key`` may be a rotator, in which case every attempt uses the next key.
+    """
     url = GEMINI_ENDPOINT.format(model=model)
-    headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
 
     last_err: Exception | None = None
     extra_reminder = ""
 
-    for attempt in range(retries):
+    attempt = 0
+    while attempt < retries:
+        current_key = api_key.next() if isinstance(api_key, ApiKeyRotator) else api_key
+        headers = {"x-goog-api-key": current_key, "Content-Type": "application/json"}
         full_prompt = prompt_text + extra_reminder
+        gen_config: dict[str, Any] = {
+            "temperature": temperature,
+            "responseMimeType": "application/json",
+            "responseSchema": RESPONSE_SCHEMA,
+        }
+        if "gemini-3" in model.lower():
+            # Avoid multi-minute deep-thinking timeouts on long chapters.
+            gen_config["thinkingConfig"] = {"thinkingLevel": "low"}
         payload = {
             "system_instruction": {"parts": [{"text": SYSTEM_INSTRUCTION}]},
             "contents": [{"role": "user", "parts": [{"text": full_prompt}]}],
             "safetySettings": SAFETY_SETTINGS,
-            "generationConfig": {
-                "temperature": temperature,
-                "responseMimeType": "application/json",
-                "responseSchema": RESPONSE_SCHEMA,
-            },
+            "generationConfig": gen_config,
         }
         try:
             resp = session.post(url, headers=headers, json=payload, timeout=120)
-            if resp.status_code in {429, 500, 502, 503, 504}:
+            if resp.status_code == 429:
+                # A daily-quota 429 means this key is done for the day: disable it
+                # and switch immediately instead of burning a retry on it.
+                quota_text = resp.text.lower()
+                daily_quota = "per day" in quota_text or "perday" in quota_text or "daily" in quota_text
+                if isinstance(api_key, ApiKeyRotator) and daily_quota:
+                    api_key.mark_exhausted(current_key)
+                    if api_key.available():
+                        print(
+                            "    [AVISO] Una API key agotó su cuota diaria; cambiando a la siguiente.",
+                            file=sys.stderr,
+                        )
+                        continue
+                    raise AllKeysExhaustedError(
+                        "Todas las API keys de Gemini alcanzaron su límite de cuota diaria."
+                    )
+                raise requests.HTTPError(f"HTTP {resp.status_code}: {resp.text[:250]}", response=resp)
+            if resp.status_code in {500, 502, 503, 504}:
                 raise requests.HTTPError(f"HTTP {resp.status_code}: {resp.text[:250]}", response=resp)
             resp.raise_for_status()
 
             data = resp.json()
             candidates = data.get("candidates") or []
             if not candidates:
+                block_reason = (data.get("promptFeedback") or {}).get("blockReason")
+                if block_reason:
+                    raise GeminiFinishError(
+                        "SAFETY",
+                        f"Gemini bloqueó la solicitud (promptFeedback.blockReason={block_reason}).",
+                    )
                 raise ValueError(f"Respuesta vacía de Gemini: {json.dumps(data)[:300]}")
 
             candidate = candidates[0]
             finish_reason = candidate.get("finishReason", "UNKNOWN")
-            parts = candidate.get("content", {}).get("parts")
-            if not parts:
-                raise GeminiFinishError(
-                    finish_reason,
-                    f"Gemini terminó sin contenido (finishReason={finish_reason}).",
+            parts = candidate.get("content", {}).get("parts") or []
+            text_parts = [
+                str(part.get("text", ""))
+                for part in parts
+                if isinstance(part, dict) and not part.get("thought") and part.get("text")
+            ]
+            if not text_parts:
+                if finish_reason in {"MAX_TOKENS", "RECITATION", "SAFETY"}:
+                    raise GeminiFinishError(
+                        finish_reason,
+                        f"Gemini terminó sin contenido utilizable (finishReason={finish_reason}).",
+                    )
+                raise ValueError(
+                    f"Gemini no devolvió texto (finishReason={finish_reason}); reintentando."
                 )
 
-            raw_json = parts[0]["text"]
-            parsed = json.loads(raw_json)
+            raw_json = "".join(text_parts).strip()
+            try:
+                parsed = json.loads(raw_json)
+            except json.JSONDecodeError as exc:
+                if finish_reason in {"MAX_TOKENS", "RECITATION"}:
+                    raise GeminiFinishError(
+                        finish_reason,
+                        f"Gemini devolvió una respuesta incompleta (finishReason={finish_reason}).",
+                    ) from exc
+                raise
             blocks = parsed.get("translated_blocks", [])
             if len(blocks) != expected_count:
                 extra_reminder = (
@@ -311,12 +468,15 @@ def call_gemini_translate(
                     )
 
             return parsed
+        except AllKeysExhaustedError:
+            raise
         except GeminiFinishError:
             raise
         except Exception as exc:
             last_err = exc
-            if attempt < retries - 1:
-                sleep_s = 2.0 * (2**attempt)
+            attempt += 1
+            if attempt < retries:
+                sleep_s = 2.0 * (2 ** (attempt - 1))
                 if isinstance(exc, requests.HTTPError) and exc.response is not None:
                     ra = exc.response.headers.get("Retry-After")
                     if ra and ra.isdigit():
@@ -368,7 +528,7 @@ def _translate_in_chunks(
     glossary_section: str,
     context_section: str,
     session: requests.Session,
-    api_key: str,
+    api_key: str | ApiKeyRotator,
     model: str,
     chunk_size: int = 25,
 ) -> dict[str, Any]:
@@ -467,7 +627,7 @@ def translate_chapter(
     glossary: dict[str, Any],
     context_state: dict[str, Any],
     session: requests.Session,
-    api_key: str,
+    api_key: str | ApiKeyRotator,
     model: str,
     es_cache_dir: Path,
     force: bool = False,
@@ -649,10 +809,33 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--end", type=int, help="Capítulo final (ej. 95)")
     parser.add_argument("--title", type=str, help="Título del EPUB en español")
     parser.add_argument("--model", type=str, default=DEFAULT_MODEL, help=f"Modelo Gemini (default: {DEFAULT_MODEL})")
-    parser.add_argument("--api-key", type=str, help="Gemini API key (opcional si está en GEMINI_API_KEY o .env)")
-    parser.add_argument("--glossary", type=Path, default=Path("glossary.json"), help="Ruta al archivo glossary.json")
-    parser.add_argument("--en-cache", type=Path, default=Path("output/.cache"), help="Caché de capítulos en inglés")
-    parser.add_argument("--output-dir", type=Path, default=Path("output_es"), help="Carpeta de salida en español")
+    parser.add_argument(
+        "--api-key",
+        type=str,
+        action="append",
+        help=(
+            "Gemini API key; se puede repetir para alternar varias. Si se omite, se leen "
+            "de GEMINI_API_KEY, GEMINI_API_KEY2, GEMINI_API_KEYS o .env"
+        ),
+    )
+    parser.add_argument(
+        "--glossary",
+        type=Path,
+        default=PROJECT_ROOT / "glossary.json",
+        help="Ruta al archivo glossary.json",
+    )
+    parser.add_argument(
+        "--en-cache",
+        type=Path,
+        default=PROJECT_ROOT / "output" / ".cache",
+        help="Caché de capítulos en inglés",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=PROJECT_ROOT / "output_es",
+        help="Carpeta de salida en español",
+    )
     parser.add_argument("--delay", type=float, default=0.5, help="Pausa en segundos entre capítulos (default: 0.5)")
     parser.add_argument("--include-vol0", action="store_true", help="Incluye Volumen 0 traducido al inicio del EPUB")
     parser.add_argument("--only-vol0", action="store_true", help="Traduce únicamente el Volumen 0 a TXT")
@@ -664,10 +847,14 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
 
 def run(args: argparse.Namespace) -> int:
     try:
-        api_key = load_api_key(args.api_key)
+        api_keys = load_api_keys(args.api_key)
     except RuntimeError as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
+
+    api_key = ApiKeyRotator(api_keys)
+    if len(api_key) > 1:
+        print(f"Usando {len(api_key)} API keys en rotación.")
 
     if not args.glossary.exists():
         print(f"Error: No existe el archivo de glosario {args.glossary}", file=sys.stderr)
@@ -710,13 +897,19 @@ def run(args: argparse.Namespace) -> int:
     epub_path = book_dir / f"{book_slug}.epub"
 
     translated_chapters: list[ChapterData] = []
+    failed: list[tuple[int, str]] = []
     if include_vol0 and VOL0_PATH.exists():
         print("Traduciendo Volumen 0 (Glosario introductorio)...")
-        v0_src = load_vol0_chapter(VOL0_PATH)
-        v0_es = translate_chapter(v0_src, glossary, context_state, session, api_key, args.model, es_cache_dir, args.force)
-        save_translated_txt(v0_es, txt_dir)
-        save_json_dict(context_path, context_state)
-        translated_chapters.append(v0_es)
+        try:
+            v0_src = load_vol0_chapter(VOL0_PATH)
+            v0_es = translate_chapter(v0_src, glossary, context_state, session, api_key, args.model, es_cache_dir, args.force)
+            save_translated_txt(v0_es, txt_dir)
+            save_json_dict(context_path, context_state)
+            translated_chapters.append(v0_es)
+        except Exception as exc:
+            failed.append((0, str(exc)))
+            print(f"  [ERROR] Volumen 0: {exc}", file=sys.stderr)
+            print("  Continuando con los capítulos regulares.", file=sys.stderr)
 
     total = end - start + 1
     print(f"\nTraduciendo capítulos {start} al {end} ({total} capítulos) con {args.model}...")
@@ -743,12 +936,21 @@ def run(args: argparse.Namespace) -> int:
             print(f"  [{idx}/{total}] {ch_es.title}{tag}")
             if not was_cached and args.delay > 0 and idx < total:
                 time.sleep(args.delay)
+        except AllKeysExhaustedError as exc:
+            print(f"  [DETENIDO] {exc}", file=sys.stderr)
+            print(
+                "  Todas las API keys agotaron su cuota diaria; se detiene el lote. "
+                "Vuelve a ejecutar el mismo rango cuando se reinicie la cuota.",
+                file=sys.stderr,
+            )
+            break
         except Exception as exc:
+            failed.append((num, str(exc)))
             print(f"  [ERROR] Capítulo {num}: {exc}", file=sys.stderr)
-            print("  Progreso guardado en caché; puedes volver a ejecutar para continuar.", file=sys.stderr)
-            return 1
+            print("  Se guardó el progreso; continuando con el siguiente capítulo.", file=sys.stderr)
+            continue
 
-    if not args.no_epub:
+    if not args.no_epub and translated_chapters:
         cover_bytes = None if args.no_cover else fetch_cover_bytes(session, out_dir / ".cover.webp")
         build_epub(
             output_path=epub_path,
@@ -759,11 +961,24 @@ def run(args: argparse.Namespace) -> int:
             cover_bytes=cover_bytes,
         )
 
-    print("\n¡Traducción completada!")
+    print("\nTraducción finalizada.")
     print(f"  TXT traducidos: {txt_dir.resolve()}")
-    if not args.no_epub:
+    if not args.no_epub and translated_chapters:
         print(f"  EPUB en español: {epub_path.resolve()}")
     print(f"  Contexto/entidades guardadas: {context_path.resolve()}")
+
+    if failed:
+        failed_nums = ", ".join(str(num) for num, _ in failed)
+        print(
+            f"\nADVERTENCIA: fallaron {len(failed)} capítulos: {failed_nums}",
+            file=sys.stderr,
+        )
+        print(
+            "Vuelve a ejecutar el mismo rango para reintentar solo los pendientes "
+            "(lo ya traducido se omite desde la caché).",
+            file=sys.stderr,
+        )
+        return 1
     return 0
 
 

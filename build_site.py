@@ -16,50 +16,12 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from volumes import EXTRA_LABEL, VOL0_LABEL, VOLUME_DEFS
+
 PROJECT_ROOT = Path(__file__).resolve().parent
 
 EN_RE = re.compile(r"^ch_(\d+)\.json$")
 ES_RE = re.compile(r"^ch_(\d+)_es\.json$")
-
-VOLUME_DEFS = [
-    ("vol-1", "Volume 1: Child of Shadows", "Volumen 1: Hijo de las Sombras", 1, 95),
-    ("vol-2", "Volume 2: Demon of Change", "Volumen 2: Demonio del Cambio", 96, 350),
-    ("vol-3", "Volume 3: Prince of Nothing", "Volumen 3: Príncipe de la Nada", 351, 600),
-    ("vol-4", "Volume 4: Chain Breaker", "Volumen 4: Rompe Cadenas", 601, 750),
-    ("vol-5", "Volume 5: Dread Night", "Volumen 5: Noche del Terror", 751, 1060),
-    (
-        "vol-6",
-        "Volume 6: All the Devils Are Here",
-        "Volumen 6: Todos los Demonios Están Aquí",
-        1061,
-        1230,
-    ),
-    ("vol-7", "Volume 7: The Tomb of Ariel", "Volumen 7: La Tumba de Ariel", 1231, 1590),
-    ("vol-8", "Volume 8: Lord of Shadows", "Volumen 8: Señor de las Sombras", 1591, 1840),
-    ("vol-9", "Volume 9: Throne of War", "Volumen 9: Trono de Guerra", 1841, 2260),
-    (
-        "vol-10",
-        "Volume 10: Dark Lord's Travelogue",
-        "Volumen 10: Bitácora del Señor Oscuro",
-        2261,
-        2720,
-    ),
-    ("vol-11", "Volume 11: The Song of Ariadne", "Volumen 11: La Canción de Ariadne", 2721, 3000),
-    (
-        "vol-12",
-        "Volume 12: Prelude to Apocalypse",
-        "Volumen 12: Preludio del Apocalipsis",
-        3001,
-        3160,
-    ),
-]
-
-EXTRA_LABEL = (
-    "vol-extra",
-    "Volume 13 (ongoing)",
-    "Volumen 13 (en curso)",
-)
-VOL0_LABEL = ("vol-0", "Volume 0: Auxiliary", "Volumen 0: Auxiliar")
 
 DISCLAIMER = (
     "Shadow Slave es una obra de Guiltythree. Este sitio es una traducción de fans "
@@ -147,12 +109,14 @@ def build_index(
         )
         assigned.add(0)
 
-    for vol_id, name, name_es, start, end in VOLUME_DEFS:
-        numbers = [n for n in union if start <= n <= end and n not in assigned]
+    for vol in VOLUME_DEFS:
+        numbers = [n for n in union if vol.start <= n <= vol.end and n not in assigned]
         if not numbers:
             continue
         assigned.update(numbers)
-        volumes.append(_make_volume(vol_id, name, name_es, start, end, numbers, en, es))
+        volumes.append(
+            _make_volume(vol.id, vol.name, vol.name_es, vol.start, vol.end, numbers, en, es)
+        )
 
     leftover = [n for n in union if n not in assigned]
     if leftover:
@@ -374,10 +338,30 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Genera un sitio web estático de lectura de Shadow Slave (EN/ES)."
     )
-    parser.add_argument("--output", type=Path, default=Path("site"), help="Carpeta de salida (default: site)")
-    parser.add_argument("--web", type=Path, default=Path("web"), help="Plantillas/estáticos del frontend (default: web)")
-    parser.add_argument("--en-cache", type=Path, default=Path("output/.cache"), help="Caché de capítulos en inglés")
-    parser.add_argument("--es-cache", type=Path, default=Path("output_es/.cache"), help="Caché de capítulos en español")
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=PROJECT_ROOT / "site",
+        help="Carpeta de salida (default: <project>/site)",
+    )
+    parser.add_argument(
+        "--web",
+        type=Path,
+        default=PROJECT_ROOT / "web",
+        help="Plantillas/estáticos del frontend (default: <project>/web)",
+    )
+    parser.add_argument(
+        "--en-cache",
+        type=Path,
+        default=PROJECT_ROOT / "output" / ".cache",
+        help="Caché de capítulos en inglés",
+    )
+    parser.add_argument(
+        "--es-cache",
+        type=Path,
+        default=PROJECT_ROOT / "output_es" / ".cache",
+        help="Caché de capítulos en español",
+    )
     parser.add_argument("--cover", type=Path, default=None, help="Imagen de portada (opcional)")
     parser.add_argument(
         "--full",

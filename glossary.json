@@ -10,6 +10,159 @@
     ]
   },
   "terminology": {
+    "Shadow Core": {
+      "es": "Núcleo de Sombra",
+      "always_include": false,
+      "note": "Núcleo único de Sunny."
+    },
+    "Shadow Fragments": {
+      "es": "Fragmentos de Sombra",
+      "always_include": false
+    },
+    "Shadow Slave": {
+      "es": "Esclavo de las Sombras",
+      "always_include": false,
+      "note": "Aspecto divino de Sunny."
+    },
+    "Shadow Control": {
+      "es": "Control de Sombra",
+      "always_include": false,
+      "note": "Habilidad de Aspecto de Sunny."
+    },
+    "Shadow Step": {
+      "es": "Paso de Sombra",
+      "always_include": false,
+      "note": "Habilidad de Aspecto de Sunny."
+    },
+    "Shadow Manifestation": {
+      "es": "Manifestación de Sombra",
+      "always_include": false,
+      "note": "Habilidad de Aspecto de Sunny."
+    },
+    "Shadow Bond": {
+      "es": "Vínculo de la Sombra",
+      "always_include": false,
+      "note": "Habilidad innata de Sunny."
+    },
+    "Shadow Dance": {
+      "es": "Danza de las Sombras",
+      "always_include": false,
+      "note": "Estilo marcial y Legado de Aspecto de Sunny."
+    },
+    "Shadow Sense": {
+      "es": "Sentido de Sombra",
+      "always_include": false
+    },
+    "Master of Shadows": {
+      "es": "Maestro de las Sombras",
+      "always_include": false,
+      "note": "Atributo de Sunny."
+    },
+    "Aspect Legacy": {
+      "es": "Legado de Aspecto",
+      "always_include": false
+    },
+    "Legacy Relic": {
+      "es": "Reliquia de Legado",
+      "always_include": false
+    },
+    "Strings of Fate": {
+      "es": "Hilos del Destino",
+      "always_include": false
+    },
+    "Spellweave": {
+      "es": "tejido de hechizos",
+      "always_include": false
+    },
+    "Mantle of the Underworld": {
+      "es": "Manto del Inframundo",
+      "always_include": false,
+      "note": "Armadura de ónix Recuerdo de Sunny."
+    },
+    "Marble Shell": {
+      "es": "Caparazón de Mármol",
+      "always_include": false,
+      "note": "Atributo de defensa de Sunny."
+    },
+    "Dying Wish": {
+      "es": "Deseo de Muerte",
+      "always_include": false,
+      "note": "Amuleto Recuerdo de Sunny."
+    },
+    "Sinister Whisper": {
+      "es": "Susurro Siniestro",
+      "always_include": false,
+      "note": "Encantamiento de Pecado del Consuelo."
+    },
+    "Hideous Truth": {
+      "es": "Verdad Oculta",
+      "always_include": false,
+      "note": "Encantamiento de Pecado del Consuelo."
+    },
+    "Omen of Dread": {
+      "es": "Presagio de Pavor",
+      "always_include": false,
+      "note": "Encantamiento de Pecado del Consuelo."
+    },
+    "Crown of Dawn": {
+      "es": "Corona del Alba",
+      "always_include": false,
+      "note": "Diadema Recuerdo."
+    },
+    "Memory of Fire": {
+      "es": "Recuerdo de Fuego",
+      "always_include": false
+    },
+    "Memory of Ice": {
+      "es": "Recuerdo de Hielo",
+      "always_include": false
+    },
+    "Heavenly Burden": {
+      "es": "Carga Celestial",
+      "always_include": false
+    },
+    "Dreamblade": {
+      "es": "Hoja del Sueño",
+      "always_include": false,
+      "note": "Espada Recuerdo de Nephis."
+    },
+    "Light Bringer": {
+      "es": "Portadora de la Luz",
+      "always_include": false,
+      "note": "Aspecto de Nephis."
+    },
+    "Soul Flame": {
+      "es": "Llama del Alma",
+      "always_include": false,
+      "note": "Habilidad de Aspecto de Nephis."
+    },
+    "Pristine Soul": {
+      "es": "Alma Prístina",
+      "always_include": false,
+      "note": "Defecto de Nephis."
+    },
+    "Dreamspawn": {
+      "es": "Engendro de los Sueños",
+      "always_include": false,
+      "note": "Atributo de Nephis."
+    },
+    "Nephilim": {
+      "es": "Nefilim",
+      "always_include": false,
+      "note": "Atributo de Nephis."
+    },
+    "Flame of Divinity": {
+      "es": "Llama de Divinidad",
+      "always_include": false
+    },
+    "Chain of Nightmares": {
+      "es": "Cadena de Pesadillas",
+      "always_include": false
+    },
+    "Condition Black": {
+      "es": "Condición Negra",
+      "always_include": false
+    },
     "The Nightmare Spell": {
       "es": "El Hechizo de Pesadilla",
       "always_include": true,
@@ -104,6 +257,11 @@
       "es": "Aspecto",
       "always_include": true
     },
+    "Temple Slave": {
+      "es": "Esclavo de Templo",
+      "always_include": false,
+      "note": "Aspecto inicial de Sunny."
+    },
     "Aspect Ability": {
       "es": "Habilidad de Aspecto",
       "always_include": true
@@ -116,10 +274,55 @@
       "es": "Atributo",
       "always_include": true
     },
+    "Fated": {
+      "es": "Destinado",
+      "always_include": false,
+      "note": "Atributo innato de Sunny."
+    },
+    "Mark of Divinity": {
+      "es": "Marca de Divinidad",
+      "always_include": false,
+      "note": "Atributo del Aspecto Esclavo de Templo."
+    },
+    "Spark of Divinity": {
+      "es": "Chispa de Divinidad",
+      "always_include": false,
+      "note": "Atributo distinto de 'Marca de Divinidad'."
+    },
+    "Child of Shadows": {
+      "es": "Hijo de las Sombras",
+      "always_include": false,
+      "note": "Atributo de Sunny."
+    },
     "Blood Weave": {
       "es": "Tejido de Sangre",
       "always_include": false,
       "note": "Atributo heredado del linaje de El Tejedor. Siempre traducir como 'Tejido de Sangre'."
+    },
+    "Bone Weave": {
+      "es": "Tejido de Hueso",
+      "always_include": false,
+      "note": "Atributo heredado del linaje de El Tejedor."
+    },
+    "Soul Weave": {
+      "es": "Tejido de Alma",
+      "always_include": false,
+      "note": "Atributo heredado del linaje de El Tejedor."
+    },
+    "Silver Bell": {
+      "es": "Campana de Plata",
+      "always_include": false,
+      "note": "Recuerdo inicial de Sunny (femenino)."
+    },
+    "Puppeteer's Shroud": {
+      "es": "Sudario del Titiritero",
+      "always_include": false,
+      "note": "Armadura Recuerdo de Sunny. NUNCA traducir como 'Sombra', 'Fragmento' ni 'Manto' del Titiritero."
+    },
+    "Dark Mirror": {
+      "es": "Espejo Oscuro",
+      "always_include": false,
+      "note": "Encantamiento/arma. Traducir SIEMPRE como 'Espejo Oscuro'; nunca dejar 'Dark Mirror'."
     },
     "Hollow": {
       "es": "Hueco",
@@ -146,10 +349,15 @@
       "always_include": false,
       "note": "Criatura. Traducir SIEMPRE como 'Mímico Mordaz'; las referencias cortas a ella ('Mimic') como 'Mímico'."
     },
-    "Dark Mirror": {
-      "es": "Espejo Oscuro",
+    "Mountain King": {
+      "es": "Rey de la Montaña",
       "always_include": false,
-      "note": "Encantamiento/arma. Traducir SIEMPRE como 'Espejo Oscuro'; nunca dejar 'Dark Mirror'."
+      "note": "Criatura de Pesadilla (Tirano de la Primera Pesadilla). Larva -> 'Larva del Rey de la Montaña'."
+    },
+    "Bloodbane": {
+      "es": "Hielasangre",
+      "always_include": false,
+      "note": "Planta o sustancia venenosa."
     },
     "my Lord and Lady": {
       "es": "mi Lord y mi Lady",
@@ -192,6 +400,218 @@
       "es": "Sombra",
       "always_include": true,
       "note": "Como elemento/criatura/título; no traducir si forma parte de un nombre en inglés que deba conservarse."
+    },
+    "Daemon": {
+      "es": "Daemon",
+      "always_include": true,
+      "note": "Raza/estirpe de los siete hijos del Dios Olvidado. Conservar 'Daemon' / 'Daemons' para la raza, pero traducir sus títulos 'Demon of X' como 'Demonio de X'."
+    },
+    "Demon of Fate": {
+      "es": "Demonio del Destino",
+      "always_include": false,
+      "note": "Título oficial de Weaver (El Tejedor). Usar 'Demonio', no 'Daemon'."
+    },
+    "Demon of Hope": {
+      "es": "Demonio de la Esperanza",
+      "always_include": false,
+      "note": "Título oficial de Hope (Esperanza). Usar 'Demonio', no 'Daemon'."
+    },
+    "Demon of Desire": {
+      "es": "Demonio del Deseo",
+      "always_include": false,
+      "note": "Título oficial de uno de los siete Daemons. Usar 'Demonio', no 'Daemon'."
+    },
+    "Demon of Choice": {
+      "es": "Demonio de la Elección",
+      "always_include": false,
+      "note": "Título oficial de Nether (Príncipe del Inframundo). Usar 'Demonio', no 'Daemon'."
+    },
+    "Demon of Destiny": {
+      "es": "Demonio del Destino",
+      "always_include": false,
+      "note": "Título alternativo ocasional de Nether (distinguir de 'Fate' = Destino de Weaver)."
+    },
+    "Demon of Dread": {
+      "es": "Demonio del Pavor",
+      "always_include": false,
+      "note": "Título oficial de Ariel. Usar 'Demonio', no 'Daemon'."
+    },
+    "Demon of Oblivion": {
+      "es": "Demonio del Olvido",
+      "always_include": false,
+      "note": "Título oficial de uno de los siete Daemons. Usar 'Demonio', no 'Daemon'."
+    },
+    "Demon of Repose": {
+      "es": "Demonio del Reposo",
+      "always_include": false,
+      "note": "Título oficial de uno de los siete Daemons. Usar 'Demonio', no 'Daemon'."
+    },
+    "Demon of Imagination": {
+      "es": "Demonio de la Imaginación",
+      "always_include": false,
+      "note": "Título oficial de uno de los siete Daemons. Usar 'Demonio', no 'Daemon'."
+    },
+    "PTV": {
+      "es": "PTV",
+      "always_include": false,
+      "note": "Sigla de 'personal transport vehicle' = 'vehículo de transporte personal'. Primera mención en el volumen: 'vehículo de transporte personal (PTV)'; después, solo 'PTV'. Masculino: el PTV, los PTV."
+    },
+    "personal transport vehicle": {
+      "es": "vehículo de transporte personal (PTV)",
+      "always_include": false,
+      "note": "Primera mención en el volumen: 'vehículo de transporte personal (PTV)'; después, solo 'PTV'. Masculino."
+    },
+    "APC": {
+      "es": "APC",
+      "always_include": false,
+      "note": "Sigla de 'armored personnel carrier' = 'transporte blindado de personal'. Primera mención en el volumen: 'transporte blindado de personal (APC)'; después, solo 'APC'. NUNCA VCI, VAP, VCA ni V.B.P. Masculino: el APC, los APC."
+    },
+    "armored personnel carrier": {
+      "es": "transporte blindado de personal (APC)",
+      "always_include": false,
+      "note": "Primera mención en el volumen: 'transporte blindado de personal (APC)'; después, solo 'APC'. NUNCA VCI, VAP, VCA ni V.B.P. Masculino."
+    },
+    "MWP": {
+      "es": "MWP",
+      "always_include": false,
+      "note": "Sigla de 'mobile war platform' = 'plataforma de guerra móvil'. Primera mención en el volumen: 'plataforma de guerra móvil (MWP)'; después, solo 'MWP'. Femenino: la MWP, las MWP. NUNCA PGM, PMA ni PMW."
+    },
+    "mobile war platform": {
+      "es": "plataforma de guerra móvil (MWP)",
+      "always_include": false,
+      "note": "Primera mención en el volumen: 'plataforma de guerra móvil (MWP)'; después, solo 'MWP'. Femenino: la MWP, las MWP. NUNCA PGM, PMA ni PMW."
+    },
+    "Will": {
+      "es": "Voluntad",
+      "always_include": false,
+      "note": "Concepto metafísico/poder de los Trascendentes y Supremos cuando va con mayúscula."
+    },
+    "Domain": {
+      "es": "Dominio",
+      "always_include": false,
+      "note": "Poder territorial/conceptual de los Soberanos (Supremos)."
+    },
+    "Ascension": {
+      "es": "Ascensión",
+      "always_include": false
+    },
+    "Awakening": {
+      "es": "Despertar",
+      "always_include": false
+    },
+    "Transcendence": {
+      "es": "Trascendencia",
+      "always_include": false
+    },
+    "Supremacy": {
+      "es": "Supremacía",
+      "always_include": false
+    },
+    "Lineage": {
+      "es": "Linaje",
+      "always_include": false,
+      "note": "Ej.: Divine Lineage -> Linaje Divino."
+    },
+    "Soulbound": {
+      "es": "Vinculado al Alma",
+      "always_include": false,
+      "note": "También 'Soul Bound'. Ajustar género (Vinculado/Vinculada al Alma)."
+    },
+    "Tether": {
+      "es": "Vínculo",
+      "always_include": false,
+      "note": "Anclaje de un Despertado a una Ciudadela o Umbral. 'Tethered' -> 'Vinculado/Vinculada'."
+    },
+    "Runic Sorcery": {
+      "es": "Hechicería Rúnica",
+      "always_include": false
+    },
+    "Sorcery": {
+      "es": "Hechicería",
+      "always_include": false
+    },
+    "Weaving": {
+      "es": "Tejido",
+      "always_include": false,
+      "note": "Magia/técnica de El Tejedor (distinguir de Sorcery = Hechicería)."
+    },
+    "Corruption": {
+      "es": "Corrupción",
+      "always_include": false,
+      "note": "Distinguir estrictamente de 'Defilement' (Profanación)."
+    },
+    "Defilement": {
+      "es": "Profanación",
+      "always_include": false,
+      "note": "Distinguir estrictamente de 'Corruption' (Corrupción). 'Defiled' -> 'Profanado/Profanada'."
+    },
+    "True Darkness": {
+      "es": "Oscuridad Verdadera",
+      "always_include": false,
+      "note": "Elemento opuesto a las sombras de Sunny (no confundir con 'Shadow')."
+    },
+    "Sea of Darkness": {
+      "es": "Mar de Oscuridad",
+      "always_include": false
+    },
+    "Midnight Shard": {
+      "es": "Fragmento de Medianoche",
+      "always_include": false,
+      "note": "Espada tachi Recuerdo de Sunny."
+    },
+    "Cruel Sight": {
+      "es": "Vista Cruel",
+      "always_include": false,
+      "note": "Lanza/espada Recuerdo de Sunny."
+    },
+    "Weaver's Mask": {
+      "es": "Máscara del Tejedor",
+      "always_include": false,
+      "note": "Recuerdo divino de Sunny."
+    },
+    "Shadow Lantern": {
+      "es": "Linterna de Sombras",
+      "always_include": false,
+      "note": "Recuerdo divino de Sunny."
+    },
+    "Covetous Coffer": {
+      "es": "Cofre Codicioso",
+      "always_include": false,
+      "note": "Recuerdo de almacenamiento de Sunny."
+    },
+    "Endless Spring": {
+      "es": "Manantial Eterno",
+      "always_include": false,
+      "note": "Cantimplora Recuerdo de Sunny."
+    },
+    "Ordinary Rock": {
+      "es": "Roca Ordinaria",
+      "always_include": false,
+      "note": "Recuerdo parlante de Sunny."
+    },
+    "Shroud of Graceless Dusk": {
+      "es": "Sudario del Crepúsculo Sin Gracia",
+      "always_include": false,
+      "note": "Túnica Recuerdo de Sunny."
+    },
+    "Undying Chain": {
+      "es": "Cadena Imperecedera",
+      "always_include": false,
+      "note": "Armadura Recuerdo de Sunny."
+    },
+    "Serpent King's Grace": {
+      "es": "Gracia del Rey Serpiente",
+      "always_include": false
+    },
+    "Dreamscape": {
+      "es": "Dreamscape",
+      "always_include": false,
+      "note": "Plataforma virtual de duelos. Mantener 'Dreamscape' en inglés."
+    },
+    "NQSC": {
+      "es": "NQSC",
+      "always_include": false,
+      "note": "Siglas de New Quadrant Siege Capital. Mantener 'NQSC'."
     }
   },
   "human_ranks_and_hierarchy": {
@@ -437,6 +857,22 @@
       "gender": "masculino",
       "keep_name": true
     },
+    "Immortal Flame": {
+      "es": "Llama Inmortal",
+      "gender": "masculino",
+      "keep_name": false
+    },
+    "Smile of Heaven": {
+      "es": "Sonrisa del Cielo",
+      "gender": "femenino",
+      "keep_name": false
+    },
+    "Broken Sword": {
+      "es": "Espada Rota",
+      "gender": "masculino",
+      "keep_name": false,
+      "note": "Nombre Verdadero del padre de Nephis. Concordancia masculina ('Espada Rota fue considerado...')."
+    },
     "Tyris": {
       "es": "Tyris",
       "gender": "femenino",
@@ -514,17 +950,47 @@
       "gender": "masculino",
       "keep_name": true
     },
-    "Weaver": {
-      "es": "El Tejedor",
+    "Shifty": {
+      "es": "Sospechoso",
       "gender": "masculino",
       "keep_name": false,
-      "note": "Demonio del Destino (Daemon of Fate)."
+      "note": "Compañero esclavo de Sunny en la Primera Pesadilla."
+    },
+    "Scholar": {
+      "es": "Erudito",
+      "gender": "masculino",
+      "keep_name": false,
+      "note": "Compañero esclavo anciano en la Primera Pesadilla."
+    },
+    "Hero": {
+      "es": "Héroe",
+      "gender": "masculino",
+      "keep_name": false,
+      "note": "Joven soldado Despertado en la Primera Pesadilla."
+    },
+    "Shadow God": {
+      "es": "Dios de la Sombra",
+      "gender": "masculino",
+      "keep_name": false,
+      "note": "Deidad patrona de Sunny."
+    },
+    "War God": {
+      "es": "Dios de la Guerra",
+      "gender": "masculino",
+      "keep_name": false,
+      "note": "Deidad patrona del Imperio / humanidad."
+    },
+    "Rhino": {
+      "es": "Rhino",
+      "gender": "masculino",
+      "keep_name": true,
+      "note": "Nombre propio del APC de la cohorte en la Antártida; no traducir ('el Rhino')."
     },
     "Saint": {
       "es": "Santa",
       "gender": "femenino",
       "keep_name": false,
-      "note": "Cuando se refiere a la Sombra/Eco de piedra de Sunny (es femenino: 'Santa' / 'Santa de Piedra'). Cuando es rango humano, usar Santo/Santa según género."
+      "note": "Cuando se refiere a la Sombra/Eco de piedra de Sunny (femenino singular: 'Santa' / 'Santa de Piedra'). Para la raza en plural ('Stone Saints'), usar 'Santos de Piedra'. Para el rango humano, usar Santo/Santa según género."
     },
     "Serpent": {
       "es": "Serpiente",
@@ -549,152 +1015,313 @@
       "gender": "femenino",
       "keep_name": true,
       "note": "Título nobiliario. Mantener 'Lady' sin traducir (nunca 'Señora' ni 'Dama')."
-    }
-  },
-  "discovered_entities": {
-    "Temple Slave": {
-      "es": "Esclavo de Templo",
-      "kind": "Aspect",
-      "gender": "masculino",
-      "note": "Aspecto inicial de Sunny"
     },
-    "Shadow God": {
-      "es": "Dios de la Sombra",
-      "kind": "Deity",
-      "gender": "masculino",
-      "note": "Dios cuyo templo fue destruido recientemente"
-    },
-    "War God": {
-      "es": "Dios de la Guerra",
-      "kind": "Deity",
-      "gender": "masculino",
-      "note": "Deidad que protege al Imperio"
-    },
-    "Imperial soldiers": {
-      "es": "soldados imperiales",
-      "kind": "group",
-      "gender": "masculino",
-      "note": "Soldados del Imperio que custodian la caravana de esclavos."
-    },
-    "Imperials": {
-      "es": "imperiales",
-      "kind": "group",
-      "gender": "masculino",
-      "note": "Soldados o ciudadanos del Imperio."
-    },
-    "Mountain King": {
-      "es": "Rey de la Montaña",
-      "kind": "Criatura de Pesadilla",
-      "gender": "masculino",
-      "note": "Tirano de la quinta categoría en la Primera Pesadilla de Sunny."
-    },
-    "Shifty": {
-      "es": "Sospechoso",
-      "kind": "personaje",
-      "gender": "masculino",
-      "note": "Compañero esclavo de Sunny."
-    },
-    "Scholar": {
-      "es": "Erudito",
-      "kind": "personaje",
-      "gender": "masculino",
-      "note": "Compañero esclavo anciano."
-    },
-    "Hero": {
-      "es": "Héroe",
-      "kind": "personaje",
-      "gender": "masculino",
-      "note": "Joven soldado Despertado que combate al tirano."
-    },
-    "Silver Bell": {
-      "es": "Campana de Plata",
-      "kind": "Memory",
+    "Gloomy": {
+      "es": "Sombría",
       "gender": "femenino",
-      "note": "Recuerdo obtenido por Sunny tras matar al soldado moribundo."
+      "keep_name": false,
+      "always_include": false,
+      "note": "Nombre de una de las sombras de Sunny (la melancólica). Traducir como 'Sombría' SOLO cuando se usa como nombre propio (en listas de sombras o con mayúscula); como adjetivo común ('gloomy'), usar 'sombrío/sombría' en minúscula."
     },
-    "mountain sickness": {
-      "es": "mal de altura",
-      "kind": "condition",
-      "gender": "masculino",
-      "note": "Enfermedad por la altitud"
-    },
-    "Bloodbane": {
-      "spanish": "Hielasangre",
-      "kind": "poison",
-      "gender": "masculine",
-      "note": "Planta o sustancia tóxica utilizada como veneno"
-    },
-    "broad-shouldered man": {
-      "spanish": "hombre de hombros anchos",
-      "kind": "person",
-      "gender": "masculino",
-      "note": "Un esclavo que camina delante de Sunny en la caravana."
-    },
-    "young soldier": {
-      "es": "joven soldado",
-      "kind": "person",
-      "gender": "masculino",
-      "note": "Soldado imperial compasivo que intenta darle agua a Sunny."
-    },
-    "older soldier": {
-      "es": "soldado mayor",
-      "kind": "person",
-      "gender": "masculino",
-      "note": "Soldado imperial cruel y estricto que azota a Sunny."
-    },
-    "Fated": {
-      "es": "Destinado",
-      "kind": "Attribute",
-      "gender": "masculine",
-      "note": "Atributo innato de Sunny."
-    },
-    "Mark of Divinity": {
-      "es": "Marca de Divinidad",
-      "kind": "Attribute",
-      "gender": "masculine",
-      "note": "Atributo del Aspecto Temple Slave."
-    },
-    "Child of Shadows": {
-      "es": "Hijo de las Sombras",
-      "kind": "Attribute",
-      "gender": "masculine",
-      "note": "Atributo del Aspecto Temple Slave."
-    },
-    "Mountain King's Larva": {
-      "es": "Larva del Rey de la Montaña",
-      "kind": "Criatura de Pesadilla",
+    "Haughty": {
+      "es": "Altiva",
       "gender": "femenino",
-      "note": "Larva del Rey de la Montaña, bestia latente."
+      "keep_name": false,
+      "always_include": false,
+      "note": "Nombre de una de las sombras de Sunny (la arrogante). Traducir como 'Altiva' SOLO cuando se usa como nombre propio; como adjetivo común ('haughty'), usar 'altivo/altiva' en minúscula."
     },
-    "oxen": {
-      "es": "bueyes",
-      "kind": "animal",
+    "Creepy": {
+      "es": "Espeluznante",
+      "gender": "femenino",
+      "keep_name": false,
+      "always_include": false,
+      "note": "Nombre de una de las sombras de Sunny (la inquietante). Traducir como 'Espeluznante' SOLO cuando se usa como nombre propio; como adjetivo común ('creepy'), usar 'inquietante/escalofriante/espeluznante' en minúscula."
+    },
+    "Happy": {
+      "es": "Alegre",
+      "gender": "femenino",
+      "keep_name": false,
+      "always_include": false,
+      "note": "Nombre de una de las sombras de Sunny (la alegre). Traducir como 'Alegre' SOLO cuando se usa como nombre propio; como adjetivo común ('happy'), usar 'feliz/alegre' en minúscula, y 'Happy Birthday' -> 'Feliz cumpleaños'."
+    },
+    "Crazy": {
+      "es": "Loca",
+      "gender": "femenino",
+      "keep_name": false,
+      "always_include": false,
+      "note": "Nombre de una de las sombras de Sunny (la lunática). Traducir como 'Loca' SOLO cuando se usa como nombre propio (en listas de sombras o con mayúscula); como adjetivo común ('crazy'), usar 'loco/loca' en minúscula."
+    },
+    "Lazy": {
+      "es": "Perezosa",
+      "gender": "femenino",
+      "keep_name": false,
+      "always_include": false,
+      "note": "Nombre de una de las sombras de Sunny (la perezosa). Traducir como 'Perezosa' SOLO cuando se usa como nombre propio; como adjetivo común ('lazy'), usar 'perezoso/perezosa' en minúscula."
+    },
+    "Naughty": {
+      "es": "Traviesa",
+      "gender": "femenino",
+      "keep_name": false,
+      "always_include": false,
+      "note": "Nombre de una de las sombras de Sunny (la traviesa). Traducir como 'Traviesa' SOLO cuando se usa como nombre propio; como adjetivo común ('naughty'), usar 'travieso/traviesa' en minúscula."
+    },
+    "The Weaver": {
+      "es": "El Tejedor",
       "gender": "masculino",
-      "note": "Animales de carga del convoy"
+      "keep_name": false,
+      "note": "Epíteto principal del Demonio del Destino. Concordancia masculina."
     },
-    "fur cloak": {
-      "es": "capa de piel",
-      "kind": "item",
+    "Weaver": {
+      "es": "Tejedor",
+      "gender": "masculino",
+      "keep_name": false,
+      "note": "Epíteto del Demonio del Destino (sin artículo). Concordancia masculina."
+    },
+    "Hope": {
+      "es": "Esperanza",
       "gender": "femenino",
-      "note": ""
+      "keep_name": false,
+      "note": "Demonio de la Esperanza. Concordancia femenina."
     },
-    "short sword": {
-      "es": "espada corta",
-      "kind": "item",
+    "Nether": {
+      "es": "Nether",
+      "gender": "masculino",
+      "keep_name": true,
+      "note": "Nombre propio del Demonio de la Elección / Príncipe del Inframundo. NO traducir el nombre."
+    },
+    "Prince of the Underworld": {
+      "es": "Príncipe del Inframundo",
+      "gender": "masculino",
+      "keep_name": false,
+      "note": "Título de Nether. Concordancia masculina."
+    },
+    "Ariel": {
+      "es": "Ariel",
+      "gender": "masculino",
+      "keep_name": true,
+      "note": "Nombre propio del Demonio del Pavor. NO traducir el nombre; concordancia masculina."
+    },
+    "Oblivion": {
+      "es": "Olvido",
+      "gender": "neutro",
+      "keep_name": false,
+      "note": "Demonio del Olvido. Traducir como 'Olvido' cuando se refiera al Daemon."
+    },
+    "Sun God": {
+      "es": "Dios del Sol",
+      "gender": "masculino",
+      "keep_name": false,
+      "note": "Uno de los Siete Dioses (Señor de la Luz)."
+    },
+    "Storm God": {
+      "es": "Diosa de la Tormenta",
       "gender": "femenino",
-      "note": ""
+      "keep_name": false,
+      "note": "Una de los Siete Dioses."
     },
-    "Spark of Divinity": {
-      "es": "Chispa de Divinidad",
-      "kind": "Attribute",
-      "gender": "masculine",
-      "note": "Atributo mencionado por Sunny; distinto de 'Mark of Divinity'."
+    "Heart God": {
+      "es": "Dios del Corazón",
+      "gender": "masculino",
+      "keep_name": false,
+      "note": "Uno de los Siete Dioses."
     },
-    "Puppeteer's Shroud": {
-      "es": "Sudario del Titiritero",
-      "kind": "Memory",
-      "gender": "masculine",
-      "note": "Armadura de Sunny. NUNCA traducir como 'Sombra', 'Fragmento' ni 'Manto' del Titiritero."
+    "Beast God": {
+      "es": "Diosa de las Bestias",
+      "gender": "femenino",
+      "keep_name": false,
+      "note": "Una de los Siete Dioses."
+    },
+    "Forgotten God": {
+      "es": "Dios Olvidado",
+      "gender": "masculino",
+      "keep_name": false,
+      "note": "Séptimo dios, padre de los Daemons."
+    },
+    "Unknown": {
+      "es": "Desconocido",
+      "gender": "masculino",
+      "keep_name": false,
+      "note": "Entidad censurada en descripciones del Hechizo ('-unknown-' -> '-desconocido-')."
+    },
+    "Sin of Solace": {
+      "es": "Pecado del Consuelo",
+      "gender": "masculino",
+      "keep_name": false,
+      "note": "Espada maldita y alucinación/espectro que habla con Sunny (concordancia masculina)."
+    },
+    "Elyas": {
+      "es": "Elyas",
+      "gender": "masculino",
+      "keep_name": true,
+      "note": "Compañero de Sunny en el Coliseo Rojo."
+    },
+    "Ananke": {
+      "es": "Ananke",
+      "gender": "femenino",
+      "keep_name": true,
+      "note": "Sacerdotisa del Hechizo en el Gran Río."
+    },
+    "Wind Flower": {
+      "es": "Flor del Viento",
+      "gender": "femenino",
+      "keep_name": false,
+      "note": "Personaje femenino del Gran Río."
+    },
+    "Mad Prince": {
+      "es": "Príncipe Loco",
+      "gender": "masculino",
+      "keep_name": false,
+      "note": "Versión profanada de Sunny en la Tercera Pesadilla."
+    },
+    "Torment": {
+      "es": "Tormento",
+      "gender": "femenino",
+      "keep_name": false,
+      "note": "Versión profanada de Cassie en la Tercera Pesadilla (concordancia femenina)."
+    },
+    "Devouring Beast": {
+      "es": "Bestia Devoradora",
+      "gender": "femenino",
+      "keep_name": false,
+      "note": "Versión profanada de Effie en la Tercera Pesadilla."
+    },
+    "Dread Lord": {
+      "es": "Lord del Pavor",
+      "gender": "masculino",
+      "keep_name": false,
+      "note": "Versión profanada de Kai en la Tercera Pesadilla (mantiene 'Lord' coherente con el glosario)."
+    },
+    "Soul Stealer": {
+      "es": "Ladrón de Almas",
+      "gender": "masculino",
+      "keep_name": false,
+      "note": "Versión profanada de Mordret en la Tercera Pesadilla."
+    },
+    "Undying Slaughter": {
+      "es": "Masacre Imperecedera",
+      "gender": "femenino",
+      "keep_name": false,
+      "note": "Versión profanada de Jet en la Tercera Pesadilla."
+    },
+    "Revel": {
+      "es": "Revel",
+      "gender": "femenino",
+      "keep_name": true,
+      "note": "Hija de Ki Song."
+    },
+    "Moonveil": {
+      "es": "Moonveil",
+      "gender": "femenino",
+      "keep_name": true,
+      "note": "Hija de Ki Song."
+    },
+    "Eurys": {
+      "es": "Eurys",
+      "gender": "masculino",
+      "keep_name": true,
+      "note": "Eurys de los Nueve (esqueleto inmortal)."
+    },
+    "Soul Serpent": {
+      "es": "Serpiente del Alma",
+      "gender": "femenino",
+      "keep_name": false,
+      "note": "Sombra/arma de Sunny (concordancia femenina)."
+    },
+    "Quiet Dancer": {
+      "es": "Bailarina Silenciosa",
+      "gender": "femenino",
+      "keep_name": false,
+      "note": "Florete Eco de Cassie (concordancia femenina)."
+    },
+    "Scavenger": {
+      "es": "Carroñero",
+      "gender": "masculino",
+      "keep_name": false,
+      "note": "Sombra/Diablillo de Sunny."
+    },
+    "Vile Thieving Bird": {
+      "es": "Ave Vil y Ladrona",
+      "gender": "femenino",
+      "keep_name": false,
+      "note": "Criatura legendaria (concordancia femenina)."
+    },
+    "Winter Beast": {
+      "es": "Bestia de Invierno",
+      "gender": "femenino",
+      "keep_name": false,
+      "note": "Titán Corrupto en la Antártida (concordancia femenina)."
+    },
+    "Goliath": {
+      "es": "Goliath",
+      "gender": "masculino",
+      "keep_name": true,
+      "note": "Titán Caído de piedra en la Antártida; conservar 'Goliath'."
+    },
+    "Devouring Cloud": {
+      "es": "Nube Devoradora",
+      "gender": "femenino",
+      "keep_name": false,
+      "note": "Enjambre que asedia Falcon Scott (concordancia femenina)."
+    },
+    "Bloodwave": {
+      "es": "Ola de Sangre",
+      "gender": "masculino",
+      "keep_name": false,
+      "note": "Nombre Verdadero / título del Santo de la Casa de la Noche. Aunque 'ola' es femenino, el personaje es hombre: usar concordancia masculina ('el Santo Ola de Sangre')."
+    },
+    "Naeve": {
+      "es": "Naeve",
+      "gender": "masculino",
+      "keep_name": true,
+      "note": "Maestro de la Casa de la Noche."
+    },
+    "Madoc": {
+      "es": "Madoc",
+      "gender": "masculino",
+      "keep_name": true,
+      "note": "Santo del clan Valor (Hoja Susurrante)."
+    },
+    "Whispering Blade": {
+      "es": "Hoja Susurrante",
+      "gender": "masculino",
+      "keep_name": false,
+      "note": "Título del Santo Madoc (concordancia masculina)."
+    },
+    "Sky Tide": {
+      "es": "Marea del Cielo",
+      "gender": "femenino",
+      "keep_name": false,
+      "note": "Título de la Santa Tyris."
+    },
+    "Randall": {
+      "es": "Randall",
+      "gender": "masculino",
+      "keep_name": true,
+      "note": "Maestro Ascendido (Vándalo)."
+    },
+    "Jesse": {
+      "es": "Jesse",
+      "gender": "femenino",
+      "keep_name": true,
+      "note": "Maestra Ascendida (Mustang)."
+    },
+    "Dale": {
+      "es": "Dale",
+      "gender": "masculino",
+      "keep_name": true,
+      "note": "Maestro Ascendido (Caballero)."
+    },
+    "Davis": {
+      "es": "Davis",
+      "gender": "masculino",
+      "keep_name": true,
+      "note": "Maestro Ascendido (Orgullo)."
+    },
+    "Carin": {
+      "es": "Carin",
+      "gender": "femenino",
+      "keep_name": true,
+      "note": "Teniente Despertada superviviente del Campo Erebus."
     }
   },
   "locations_and_factions": {
@@ -705,6 +1332,7 @@
     "Hollow Mountains": "Montañas Huecas",
     "Chained Isles": "Islas Encadenadas",
     "Ivory Tower": "Torre de Marfil",
+    "Ebony Tower": "Torre de Ébano",
     "Red Colosseum": "Coliseo Rojo",
     "Tomb of Ariel": "Tumba de Ariel",
     "Great River": "Gran Río",
@@ -714,10 +1342,30 @@
     "Bastion": "Bastión",
     "Ravenheart": "Ravenheart",
     "Underworld": "Inframundo",
+    "Netherworld": "Inframundo",
     "Shadow Realm": "Reino de las Sombras",
     "Fire Keepers": "Guardianes del Fuego",
     "Valor": "Valor (Clan Valor — mantener 'Valor')",
     "Song": "Song (Clan Song — mantener 'Song')",
-    "House of Night": "Casa de la Noche"
+    "House of Night": "Casa de la Noche",
+    "Outskirts": "Afueras",
+    "Night Temple": "Templo de la Noche",
+    "Twilight": "Crepúsculo",
+    "Weave": "Tejido (Ciudad del Gran Río)",
+    "Fallen Grace": "Gracia Caída",
+    "Verge": "Borde",
+    "Burned Forest": "Bosque Quemado",
+    "Vanishing Lake": "Lago Evanescente",
+    "the Nine": "los Nueve",
+    "White Feather": "Pluma Blanca",
+    "First Evacuation Army": "Primer Ejército de Evacuación",
+    "Second Evacuation Army": "Segundo Ejército de Evacuación",
+    "First Irregular Company": "Primera Compañía Irregular",
+    "LO49": "LO49",
+    "Erebus Field": "Campo Erebus",
+    "Stormsea": "Mar de Tormentas",
+    "Sky Below": "Cielo Inferior",
+    "Sky Above": "Cielo Superior",
+    "Brilliant Emporium": "Emporio Brillante"
   }
 }

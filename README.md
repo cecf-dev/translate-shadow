@@ -41,6 +41,22 @@ Opción B — variable de entorno en PowerShell:
 $env:GEMINI_API_KEY="tu_clave_aqui"
 ```
 
+Puedes configurar **varias claves** y el traductor las alternará en cada intento
+(útil si una agota su cuota); acepta `GEMINI_API_KEY`, `GEMINI_API_KEY2`,
+`GEMINI_API_KEY_3`, etc. o una lista separada por comas:
+```env
+GEMINI_API_KEY=primera_clave
+GEMINI_API_KEY2=segunda_clave
+GEMINI_API_KEYS=tercera_clave,cuarta_clave
+```
+También puedes pasar `--api-key` varias veces. Las claves se ordenan y deduplican
+automáticamente; nunca se muestran en los logs.
+
+Si una clave alcanza su **cuota diaria** (HTTP 429), se desactiva y se pasa de
+inmediato a la siguiente, sin gastar reintentos. Si todas se agotan, el lote se
+detiene y se puede reanudar después con el mismo rango: los capítulos ya
+traducidos se omiten desde la caché.
+
 ### Revisar o ajustar el glosario
 Antes de traducir, puedes editar [glossary.json](glossary.json) para cambiar cualquier equivalencia (por ejemplo, si prefieres algún término distinto) o agregar personajes.
 
